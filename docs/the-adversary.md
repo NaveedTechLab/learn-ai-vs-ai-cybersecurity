@@ -16,6 +16,13 @@ The industry now calls this kind of tool an **Agentic Offensive Framework (AOF)*
 
 Everything ARTEX learns lives in two graphs, stored as plain tables in Postgres; everything else is one Go program that calls an outside model. Understanding that shape is what lets you *detect* it.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/artex-infographic-dark.png">
+    <img src="../assets/artex-infographic-light.png" alt="ARTEX: inside the AI hacking framework — the asset graph, the exploration memory graph and the autonomous planner-and-worker loop, with how a sealed lab turns the behaviour into defensive practice" width="860">
+  </picture>
+</p>
+
 - **The asset graph** is a map of everything a company owns — domains, servers, the services and ports on them (`:443 https`, `:22 ssh`), the paths behind them (`/api`, `/login`). Once the map exists, the attack stops guessing and becomes traversal.
 - **The exploration graph** is the attack itself: every goal, every step it tried and every flaw it found is a node, linked back to what it came from and pinned to the asset it hit — for example *get admin access → check the tech stack → try default logins → default creds work*, pinned to `admin.acme.com/login`. The graph is the agent's memory: it never forgets what worked, what failed, or what it has not yet tried.
 - **The loop.** A planner agent reads the exploration graph and picks the next step — a hack as a checklist (find an injection point, obtain credentials, move laterally, escalate privileges) — and sends one step only once the last has paid off. A worker runs the real tools and writes what it found back into both graphs. Each planner run starts in a *fresh session*; because the memory lives in the graph, nothing is lost between runs, and it loops until it can prove the goal.
