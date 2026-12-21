@@ -31,7 +31,7 @@ PCCD-F's **Paper N** mirrors Cisco's CCNA 200-301 v2.0 and **Paper S** mirrors C
 | 24 | [Prompt Injection and Too Much Power](../step-24-prompt-injection-and-too-much-power/) | — | 2 |
 | 25 | [Poisoned Memory, Tools and Models](../step-25-poisoned-memory-tools-and-models/) | — | 1, 2 |
 | 26 | [Data Leaks and AI in Production](../step-26-data-leaks-and-ai-in-production/) | — | 2, 4 |
-| 27 | [AI Red Team in CI](../step-27-ai-red-team-in-ci/) | — | 2, 3 |
+| 27 | [AI Red Team in CI](../step-27-ai-red-team-in-ci/) | — | 1, 2, 3 |
 | 28 | [OTP Done Right](../step-28-otp-done-right/) | — | — |
 | 29 | [Account Takeover and Money Mules](../step-29-account-takeover-and-money-mules/) | — | 3 |
 | 30 | [The Inside Job](../step-30-the-inside-job/) | — | 4 |

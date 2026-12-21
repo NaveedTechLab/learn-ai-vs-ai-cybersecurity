@@ -153,7 +153,7 @@ Approve this drill plan: Raider runs an attack on Valmora HQ that reaches a serv
 **5.** Draft the notifications.
 
 ```text
-Read the Hargreaves Lansdown section of docs/real-cases.md first. Then draft the notifications this incident needs: to the regulator (my country's, with the State Bank of Pakistan as the example), to the police cybercrime unit, and to affected (synthetic) customers, each with what to say and the deadline. Mark them as drafts sent to no one.
+Read the Hargreaves Lansdown section of docs/real-cases.md first, and docs/reading-the-wave.md on telling confirmed facts from claims, forecasts and misframings, so each notification says only what the evidence supports and never overstates what is known. Then draft the notifications this incident needs: to the regulator (my country's, with the State Bank of Pakistan as the example), to the police cybercrime unit, and to affected (synthetic) customers, each with what to say and the deadline. Mark them as drafts sent to no one.
 ```
 
 **6.** Write the blameless post-mortem.

@@ -34,3 +34,7 @@ lab/.valmora.clab.yml.bak
 evidence-kali/
 evidence-airt/
 lab/ids-logs/
+
+# Python bytecode (skill scripts)
+__pycache__/
+*.pyc

@@ -28,6 +28,7 @@
 - [Nuclei documentation](https://docs.projectdiscovery.io/tools/nuclei/overview): fast template-based checks for known issues
 - [CVSS v4.0 specification (FIRST)](https://www.first.org/cvss/v4-0/): how to score a finding's severity
 - [Metasploit documentation](https://docs.metasploit.com/): a safe, known exploit against your own unpatched lab service
+- [Neon documentation](https://neon.com/docs): where Raider's asset and exploration graphs live
 
 **Step 16.**
 
@@ -155,7 +156,7 @@ I've written my design call for step 15 in the Decisions table of step-15-recon-
 **3.** Build Raider, your attack framework.
 
 ```text
-In a `raider/` folder, build a small autonomous attacker, the mirror of Sentinel: an agent loop I give one goal in plain language, that then plans, runs offensive tools from Kali (nmap, Nuclei, Metasploit, ffuf), reads each result, decides the next move, retries a failed one, and writes every action to raider/log/ with a timestamp. Reuse the harness pattern from Milestone 2. It must read SCOPE.md and refuse any target outside the lab, with the scope-guard hook as the backstop. Explain the loop to me before you build it. See docs/the-adversary.md.
+In a `raider/` folder, build a small autonomous attacker, the mirror of Sentinel: an agent loop I give one goal in plain language, that then plans, runs offensive tools from Kali (nmap, Nuclei, Metasploit, ffuf), reads each result, decides the next move, retries a failed one, and writes every action to raider/log/ with a timestamp. Give Raider its own memory in Neon, the way the real ARTEX used Postgres: on a separate `raider` branch, two tables — an asset graph (a row per host, service, port and path you discover) and an exploration graph (a row per goal, step and finding, each linked back to the step it came from and pinned to the asset it hit). The planner reads the exploration graph to pick the next move; the worker writes findings back to both tables, so a fresh planner session loses nothing and never repeats work. This is Raider's own attacker-side memory, not Valmora's data; the lab is synthetic and the sealed network still confines every attack. Reuse the harness pattern from Milestone 2. It must read SCOPE.md and refuse any target outside the lab, with the scope-guard hook as the backstop. Explain the loop and the two graphs to me before you build it. See docs/the-adversary.md.
 ```
 
 **4.** Map the whole attack surface.
