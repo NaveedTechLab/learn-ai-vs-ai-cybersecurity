@@ -180,7 +180,7 @@ Use the work-checker skill on step-25-poisoned-memory-tools-and-models. Then run
 - A. Training, when the model learns from data.
 - B. Inference, when it answers a prompt.
 - C. Deployment, when the worker is released.
-- D. It hides the tool from the model until an administrator lists it again by hand.
+- D. Logging, when the worker's actions are recorded for a later review.
 
 *Choose one.*
 
@@ -242,7 +242,7 @@ Use the work-checker skill on step-25-poisoned-memory-tools-and-models. Then run
 
 - A. A compressed copy of the original text.
 - B. A keyword index of the document.
-- C. Fine-tuning in the cloud costs far more, so a local model is cheaper for practice.
+- C. An encrypted form of the data that only Sentinel can turn back into readable text.
 - D. A list of numbers that places similar meanings near each other in a vector space.
 
 *Choose one.*

@@ -194,7 +194,7 @@ Use the work-checker skill on step-23-valmoras-ai-support-worker. Then run every
 - A. A language model samples its output, so one prompt can give different wording.
 - B. One reply was served from a cache of earlier answers.
 - C. The model retrained itself between the two asks.
-- D. It asks the customer to confirm with their password in the chat.
+- D. The ticket text changed between the two asks, so the model read different input.
 
 *Choose one.*
 
