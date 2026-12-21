@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Cyberattacks — What Actually Happened (handout)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101f3a; --navy-2:#1a335a; --amber:#e9a319; --amber-dark:#b97d05;
+  --ink:#111111; --muted:#5a5a5a; --rule:#d6d6d6; --paper:#ffffff; --grey-dot:#9a9a9a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e8e8e5;color:var(--ink);
+  font-family:'Libre Franklin',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.a4{width:min(210mm,100%);background:var(--paper);box-shadow:0 10px 32px rgba(0,0,0,.18);padding:8mm 10mm 6.5mm;margin:0 auto}
+.small-caps{font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--navy);margin:0}
+.thick-rule{height:2px;background:var(--ink)}
+.rule{height:1px;background:var(--rule)}
+.row{display:flex}
+.between{justify-content:space-between}
+.start{align-items:flex-start}
+.baseline{align-items:baseline}
+.gap3{gap:12px}
+h1.title{line-height:.95;letter-spacing:-.02em;font-weight:900;color:var(--navy);font-size:30px;margin:0}
+h1.title .u{position:relative;display:inline-block}
+h1.title .u::after{content:"";position:absolute;left:0;bottom:-3px;height:4px;width:100%;background:var(--amber)}
+.meta-k{font-size:7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.meta-s{font-size:6.5pt;color:var(--muted);margin-top:2px}
+.lede{margin-top:5px;font-size:8pt;line-height:1.25;color:#222;font-family:'Source Serif 4',Georgia,serif;overflow-wrap:anywhere}
+.lede .b{color:var(--navy);font-weight:700}
+.note{margin-top:4px;font-size:7pt;line-height:1.2;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.sec{margin-top:7px}
+.sec.first{margin-top:6px}
+.sec-right{font-size:6.5pt;color:var(--muted)}
+.legend{display:flex;align-items:center;gap:12px;font-size:6.5pt;color:var(--muted)}
+.legend span.i{display:flex;align-items:center;gap:4px}
+/* timeline */
+.timeline-item{position:relative;display:grid;grid-template-columns:68px 12px 1fr;gap:6px;padding:2.2px 0;align-items:start}
+.timeline-dot{width:7px;height:7px;border-radius:999px;background:var(--amber);border:1.5px solid var(--navy);margin:3px auto 0;position:relative;z-index:2}
+.timeline-line{position:absolute;left:calc(68px + 6px + 5px);top:8px;bottom:-1px;width:1px;background:#c9c9c9}
+.timeline-item:last-child .timeline-line{display:none}
+.t-date{font-size:7pt;line-height:1.15;font-weight:700;color:var(--navy);padding-top:1px;overflow-wrap:anywhere}
+.t-body{font-size:7.3pt;line-height:1.22;overflow-wrap:anywhere}
+.t-body .tt{font-weight:700;color:var(--ink)}
+.t-body .bd{color:#333}
+/* table */
+table.verdict{width:100%;margin-top:4px;border-collapse:collapse;font-size:7.1pt;line-height:1.22}
+table.verdict th{text-align:left;padding:3px 8px 3px 0;font-weight:800;font-size:6.5pt;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid #000;border-bottom:1px solid #000}
+table.verdict td{padding:2.6px 8px 2.6px 0;vertical-align:top;border-bottom:1px solid #e2e2e2;overflow-wrap:anywhere}
+table.verdict td.claim{font-weight:600}
+table.verdict td.why{color:#333}
+.verdict-cell{display:flex;gap:5px;align-items:flex-start}
+.verdict-cell .v{font-weight:700;font-size:6.7pt;line-height:1.15;letter-spacing:.02em;overflow-wrap:anywhere}
+.verdict-dot{width:7px;height:7px;border-radius:999px;display:inline-block;margin-top:2px;flex:none}
+.dot-amber{background:var(--amber);border:1px solid #7a5200}
+.dot-grey{background:#b9b9b9;border:1px solid #666}
+.dot-half{background:linear-gradient(90deg,var(--amber) 50%,#b9b9b9 50%);border:1px solid #666}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:5px}
+.case{border-top:2.5px solid var(--navy);padding-top:5px}
+.case .inner{display:flex;gap:8px;align-items:flex-start}
+.case-num{font-size:22pt;line-height:1;font-weight:900;color:var(--navy);letter-spacing:-.04em;flex:none}
+.case-num span{color:var(--amber)}
+.case h3{font-size:8.2pt;line-height:1.1;font-weight:800;color:var(--navy);margin:0;overflow-wrap:anywhere}
+.case p{font-size:7pt;line-height:1.25;margin:3px 0 0;color:#333;overflow-wrap:anywhere}
+.case p strong{color:#000}
+footer.foot{margin-top:7px;padding-top:5px;border-top:1px solid #000}
+footer.foot p{font-size:6.3pt;line-height:1.3;color:var(--muted);margin:0;overflow-wrap:anywhere}
+footer.foot strong{color:#000}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff !important}
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .a4{width:210mm;height:297mm;max-height:297mm;overflow:hidden;box-shadow:none;margin:0;padding:8mm 10mm 6mm}
+}
+</style>
+</head>
+<body>
+<main class="a4">
+  <header>
+    <div class="row between start gap3">
+      <div style="min-width:0">
+        <h1 class="title">AI Cyberattacks — What <span class="u">Actually Happened</span></h1>
+      </div>
+      <div style="flex:none;text-align:right;padding-top:2px">
+        <div class="meta-k">Handout · 1 page</div>
+        <div class="meta-s">Dec 2026 · A4</div>
+      </div>
+    </div>
+    <p class="lede">Stitched from a month of AI-cyberattack news: an ARTEX explainer, the Brad Smith 60-day warning, the David Kennedy interview, and Australian and US state coverage. <span class="b">| Timeline + Confirmed vs Speculation + 3 Teaching Cases</span></p>
+    <p class="note">Use this to separate confirmed disclosures from TV speculation. Dates are event dates, not broadcast dates.</p>
+    <div class="thick-rule" style="margin-top:6px"></div>
+  </header>
+
+  <section class="sec first">
+    <div class="row between baseline gap3">
+      <h2 class="small-caps">01 — Timeline</h2>
+      <span class="sec-right">26 Jul → 17 Dec 2026</span>
+    </div>
+    <div style="margin-top:3px">
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">26 Jul 2026</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">ARTEX published on GitHub — </span><span class="bd">Open-source LLM-driven pen-test framework by Autumn-27. Ships no model; calls external models.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">Aug 2026 on</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Malicious use begins — </span><span class="bd">FBI: a variety of actors use ARTEX since at least August, across finance, government, tech, defence, energy, healthcare and telecoms.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">1–2 Nov</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Barracuda breach — </span><span class="bd">Attacker uses an unretired vendor cloud key, moves through ~10 cloud accounts in ~44 hours: cloud → data system → source-code token → Kubernetes.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">11 · 13 Nov</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Barracuda discloses · FBI FLASH — </span><span class="bd">FBI warns ARTEX automates intrusions at machine speed; some intrusions reached privileged access in under 3 hours.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">17–18 Nov</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Kennedy on Hannity — </span><span class="bd">Warns of an "all-out cyber war", cites a CVE surge: 62 critical last November vs 1,400 this November (his claim).</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">3–4 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Australia wave starts — </span><span class="bd">Crown, Cabrini, then Woolworths (~14M records). Australia Post discovers a breach. US unemployment attacks begin the same day.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">8 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Microsoft white paper + 2nd Australia hit — </span><span class="bd">Smith: AI safety "can't wait"; asks Congress for a law by mid-2027. Woolworths' 2nd incident shuts online shopping. Australia Post: ~5M customers + 335k staff.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">9 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">NAB, Bunnings, QLD Justice — </span><span class="bd">NAB: DDoS, banking down for hours, no data reported stolen. Bunnings: ~70,000 records. QLD Justice: fake IT caller on Teams → screen share → 11,200 docs.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">10 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Smith 60-day warning + Changi + Nestlé — </span><span class="bd">Fortune: most likely near-term incident is disruption of water / food / power within 60 days (a forecast). Changi: passport data for ~1.7M. Nestlé: some data accessed.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">11 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Maryland emergency — </span><span class="bd">Maryland declares a state of emergency and mobilises National Guard cyber specialists over unemployment-system attacks.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">13–15 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Smith on Fox + Missouri / Virginia / Canada — </span><span class="bd">Smith repeats the warning on Fox. 15 Dec: Missouri declares an emergency, Virginia mobilises the Guard (no emergency), Canada + NZ issue 72-hour guidance.</span></div></div>
+      <div class="timeline-item"><div class="timeline-line"></div><div class="t-date">17 Dec</div><div class="timeline-dot"></div><div class="t-body"><span class="tt">Hannity: states + stockpile — </span><span class="bd">Reports attacks across 12+ states and urges stockpiling, citing Canada, the UK, NZ and France (some of that guidance is older and not cyber-specific).</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="row between baseline gap3">
+      <h2 class="small-caps">02 — Confirmed vs Speculation</h2>
+      <div class="legend">
+        <span class="i"><span class="verdict-dot dot-amber"></span> Confirmed</span>
+        <span class="i"><span class="verdict-dot dot-grey"></span> Speculation / not confirmed</span>
+      </div>
+    </div>
+    <table class="verdict">
+      <thead>
+        <tr><th style="width:36%">Claim</th><th style="width:22%">Verdict</th><th style="width:42%">Why it matters</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="claim">ARTEX is real and weaponised</td><td><span class="verdict-cell"><span class="verdict-dot dot-amber"></span><span class="v">CONFIRMED</span></span></td><td class="why">FBI FLASH + Microsoft analysis confirm the framework and malicious use since August.</td></tr>
+        <tr><td class="claim">Barracuda: 10 accounts, 44 hours, from one stale key</td><td><span class="verdict-cell"><span class="verdict-dot dot-amber"></span><span class="v">CONFIRMED</span></span></td><td class="why">Barracuda's own 11 Nov disclosure. Method matches ARTEX — that is not proof of who.</td></tr>
+        <tr><td class="claim">Woolworths 14M / AusPost 5M / Bunnings 70k / QLD 11,200 / Changi 1.7M</td><td><span class="verdict-cell"><span class="verdict-dot dot-amber"></span><span class="v">CONFIRMED</span></span></td><td class="why">Each from a company or government disclosure.</td></tr>
+        <tr><td class="claim">US: 16–17 states hit, ~7 portals offline</td><td><span class="verdict-cell"><span class="verdict-dot dot-amber"></span><span class="v">CONFIRMED</span></span></td><td class="why">AP / trade-press reporting; Maryland (11 Dec) + Missouri (15 Dec) emergencies.</td></tr>
+        <tr><td class="claim">Smith: disruption possible within 60 days</td><td><span class="verdict-cell"><span class="verdict-dot dot-half"></span><span class="v">CONFIRMED AS FORECAST</span></span></td><td class="why">Fortune, 10 Dec. A risk judgment, not a scheduled attack.</td></tr>
+        <tr><td class="claim">Stockpile guidance in Canada, UK, NZ, France</td><td><span class="verdict-cell"><span class="verdict-dot dot-half"></span><span class="v">CONFIRMED BUT MISFRAMED</span></span></td><td class="why">Canada/NZ (15 Dec) were cyber-linked. The UK's was an October campaign; France's 72-hour kit is long-standing all-hazards advice.</td></tr>
+        <tr><td class="claim">One tool / one actor caused every breach</td><td><span class="verdict-cell"><span class="verdict-dot dot-grey"></span><span class="v">NOT CONFIRMED</span></span></td><td class="why">The wave mixes DDoS, Teams phishing and cloud theft. No disclosure links Woolworths, NAB or the US attacks to ARTEX.</td></tr>
+        <tr><td class="claim">Every outage = an AI attack</td><td><span class="verdict-cell"><span class="verdict-dot dot-grey"></span><span class="v">SPECULATION</span></span></td><td class="why">Kennedy's inference. Many outages were upgrades, patches or separate causes.</td></tr>
+        <tr><td class="claim">NAB lost 5M records / Coles breached / 100k refunds</td><td><span class="verdict-cell"><span class="verdict-dot dot-grey"></span><span class="v">MISATTRIBUTION</span></span></td><td class="why">The 5M is Australia Post's. NAB was DDoS only. Coles was not disclosed as breached.</td></tr>
+        <tr><td class="claim">Victim $500 / $113k fraud = breach theft</td><td><span class="verdict-cell"><span class="verdict-dot dot-grey"></span><span class="v">ANECDOTE, NOT PROVEN</span></span></td><td class="why">TV victim stories. Australia Post said the fraud shown was unrelated to its incident.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2 class="small-caps">03 — Three case studies for teaching</h2>
+    <div class="cases">
+      <article class="case"><div class="inner"><div class="case-num">1<span>.</span></div><div>
+        <h3>Barracuda: the stale key</h3>
+        <p><strong>What happened:</strong> one valid cloud key, given to an AI vendor and never retired. The attacker chained secrets across 10 accounts in 44 hours.</p>
+        <p><strong>Teaching point:</strong> inventory every vendor key, set an expiry at the moment you grant it, and alert on the first use after a dormant period.</p>
+        <p><strong>Discussion Q:</strong> <em>Who owns key retirement when a project ends?</em></p>
+      </div></div></article>
+      <article class="case"><div class="inner"><div class="case-num">2<span>.</span></div><div>
+        <h3>Queensland Justice: the fake IT call</h3>
+        <p><strong>What happened:</strong> a caller posing as IT on Teams convinced a staffer to share their screen and logins. 11,200 documents accessed, including ~2,700 court files.</p>
+        <p><strong>Teaching point:</strong> no zero-day needed — phishing plus helpfulness is a breach. Rule: never share a screen or credentials on an inbound IT call; hang up and call back on the official number.</p>
+        <p><strong>Discussion Q:</strong> <em>How do you make that rule usable under pressure?</em></p>
+      </div></div></article>
+      <article class="case"><div class="inner"><div class="case-num">3<span>.</span></div><div>
+        <h3>The patching surge: speed beats count</h3>
+        <p><strong>What happened:</strong> CVE disclosures surged in 2026 — more than 100,000 published, over double the year before. Kennedy cites 62 vs 1,400 in one November.</p>
+        <p><strong>Teaching point:</strong> you cannot patch everything. Prioritise by exploitability, internet exposure and privilege.</p>
+        <p><strong>Discussion Q:</strong> <em>If you can patch 20 of 1,400 this week, how do you choose?</em></p>
+      </div></div></article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Sources:</strong> FBI FLASH-20261113-001 (13 Nov 2026); Barracuda disclosure (11 Nov); Microsoft "AI safety can't wait" (8 Dec) and Fortune (10 Dec); company disclosures (Woolworths, Australia Post, Bunnings, Changi, Nestlé); AP and trade press on the US states (Dec 2026); Canadian Centre for Cyber Security (15 Dec). Full links and labels in <strong>docs/reading-the-wave.md</strong>. &nbsp; <strong>Print:</strong> File → Print → A4, one page.</p>
+  </footer>
+</main>
+</body>
+</html>
