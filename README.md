@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+    <img alt="AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers" src="assets/hero-light.png">
+  </picture>
+</p>
+
 # AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers
 
 **Only AI can defend against AI.**
