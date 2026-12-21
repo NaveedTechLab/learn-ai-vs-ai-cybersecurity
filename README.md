@@ -21,7 +21,17 @@
   </picture>
 </p>
 
-> 📺 **Watch the wake-up call.** A 32-second explainer of the December 2026 wave — how it hit a whole country at once, why it is a global pattern, and why the answer is AI on defense with a person in charge — is in [`assets/wakeup-call.mp4`](assets/wakeup-call.mp4), for class use.
+<p align="center">
+  <video src="https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/raw/main/assets/wakeup-call.mp4" controls width="720"></video>
+  <br>
+  <em>📺 <strong>The wake-up call</strong> — the December 2026 wave in 32 seconds. If the player doesn't load, <a href="assets/wakeup-call.mp4">open the video</a>.</em>
+</p>
+
+<p align="center">
+  <video src="https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/raw/main/assets/artex-explainer.mp4" controls width="720"></video>
+  <br>
+  <em>📺 <strong>How ARTEX works</strong> — the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it. <a href="assets/artex-explainer.mp4">Open the video</a> · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
+</p>
 
 > [!CAUTION]
 > **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude aims anywhere else, and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
