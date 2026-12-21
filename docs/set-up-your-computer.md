@@ -7,10 +7,10 @@ You use the Windows laptop or Mac you already have, as it is: **no dual boot, no
 | Where the lab runs | Docker Desktop with its **WSL2** backend (Ubuntu) | Docker Desktop (or OrbStack) |
 | Claude | The **Code** tab of Claude Desktop, in a **WSL session** | The **Code** tab of Claude Desktop |
 | Memory | 16 GB laptop (target minimum); give WSL2 8 GB (6 GB when Wazuh is off) | 16 GB Mac; give Docker 8 GB |
-| Free disk | About 15 GB | About 10 GB |
+| Free disk | About 25 GB | About 25 GB |
 | Status | **Still being tested** | Tested on an Apple Silicon Mac (M1 Max, 20 December 2026); Intel Macs still being tested |
 
-**Before you start:** Claude Desktop with a paid plan (Pro or above), GitHub Desktop, your fork cloned, and about an hour on a good connection (the lab images are a few gigabytes).
+**Before you start:** Claude Desktop with a paid plan (Pro or above), GitHub Desktop, your fork cloned, and about an hour on a good connection (the lab images are large).
 
 ## Windows: WSL2 and Docker Desktop
 
@@ -31,7 +31,7 @@ You use the Windows laptop or Mac you already have, as it is: **no dual boot, no
 
 Claude does these with you in Step 00, and you approve each command:
 
-1. `lab/build-images.sh --tools` pulls and builds the lab's images and every tool group's (several gigabytes, once; plan for about 25 GB of free disk).
+1. `lab/build-images.sh --tools` pulls and builds the lab's images and every tool group's (once; they took about 20 GB on the test Mac, so have 25 GB of disk free).
 2. `lab/up.sh` starts the network; `lab/status.sh` shows what is running and how much memory it uses.
 3. The fence tests prove the lab is sealed ([safety and scope](safety-and-scope.md)).
 4. `lab/down.sh` is the emergency stop. Time it.
