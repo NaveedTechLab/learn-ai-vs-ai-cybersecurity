@@ -103,7 +103,7 @@ Nothing physical is needed. Every router, switch and server is a small container
 - **It is sealed.** No device in the lab has a route to your home or office network or the internet, and attack tools exist only inside the Kali container. Step 00 proves the seal before you attack anything.
 - **Cisco Packet Tracer** is optional exam practice for typing IOS by hand. It is never graded.
 
-Tested on an Apple Silicon Mac on 20 December 2026: the lab started in seconds and used about 105 MB; with Wazuh running, the whole lab used about 5 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
+Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seconds and used about 1.1 GB; with the servers, intrusion detection and Wazuh running, the whole lab used about 6.2 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
 
 ## How you work: only in Claude Desktop
 

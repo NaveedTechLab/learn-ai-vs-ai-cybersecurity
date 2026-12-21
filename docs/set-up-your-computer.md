@@ -36,7 +36,7 @@ Claude does these with you in Step 00, and you approve each command:
 3. The fence tests prove the lab is sealed ([safety and scope](safety-and-scope.md)).
 4. `lab/down.sh` is the emergency stop. Time it.
 
-**Memory rules of thumb** (from the Mac test): the network and servers use about 105 MB to 1 GB; Wazuh (step 14 on) adds about 3.7 GB, and the lab with Wazuh peaked at 5.5 GB once events flowed. So on a 16 GB laptop, run Wazuh only in the steps that need it (`lab/up.sh --soc`), and close other heavy apps.
+**Memory rules of thumb** (from the Mac test): the core lab uses about 1.1 GB, and the whole lab with the servers, intrusion detection and Wazuh (step 14 on) about 6.2 GB of Docker's 8 GB. So on a 16 GB laptop, run Wazuh only in the steps that need it (`lab/up.sh --soc`), and close other heavy apps.
 
 ## Optional extras
 

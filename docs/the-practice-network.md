@@ -84,12 +84,14 @@ Wazuh 5 differs from the 4.x guides you'll find online: alerts are called **find
 
 Apple M1 Max, 32 GB, Docker Desktop, containerlab 0.83.0, FRRouting 10.7.1, Wazuh 5.0.0 (arm64), Suricata 8.0.9:
 
+The first prototype:
+
 - The network (four routers, two VLANs, web and file servers, three desktops, Kali) started in about 4 seconds and used about 105 MB.
 - OSPF reached Full in under a minute; pings crossed branch to head office; tshark captured them; `nmap -sV -oX` from Kali found the servers.
 - Wazuh used about 3.7 GB; the whole lab with Wazuh about 4.9 GB, peaking at 5.5 GB of Docker's 8 GB once events flowed. One script started the lab, the IDS and Wazuh in 72 seconds, with detection live about 5 minutes later.
 - An nmap scan from Kali became a Wazuh finding naming Kali as the source.
 
-This repo's final lab files were then run end to end on an Apple Silicon Mac (network isolation, monitoring and alerting, all scope-guard tests, and the emergency stop all checked). **Still to be tested:** Windows laptops (WSL2), Intel Macs, and the 16 GB memory floor — until those are measured, treat the 16 GB figure as a target.
+This repo's final lab files, which run more in each machine than the prototype, were then run end to end on the same Mac (network isolation, monitoring and alerting, all scope-guard tests, and the emergency stop all checked). **Plan with these figures:** the core lab used about 1.1 GB, and the whole lab with the servers, intrusion detection and Wazuh about 6.2 GB of Docker's 8 GB. **Still to be tested:** Windows laptops (WSL2), Intel Macs, and the 16 GB memory floor — until those are measured, treat the 16 GB figure as a target.
 
 ## Still to add to the lab
 

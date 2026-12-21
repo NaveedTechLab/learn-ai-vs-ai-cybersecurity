@@ -276,7 +276,7 @@ Use the work-checker skill on step-00-ready-scoped-and-sworn. Then run every tes
 
 9. **B.** People stay accountable: AI acts at machine speed, and a named person approves and can explain it. A is wrong: approval slows Claude down, on purpose. C is wrong: approval is about actions, not reading. D is wrong: an approved command can still fail; approval is about responsibility. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
 
-10. **C.** Measured on a Mac: the lab used about 105 MB, Wazuh about 3.7 GB, and the peak was 5.5 GB of 8. A is wrong: Wazuh runs inside the sealed lab and sends nothing out. B is wrong: Wazuh is open source with no time limit. D is wrong: routing isn't slowed by Wazuh; memory is the limit. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Wazuh documentation](https://documentation.wazuh.com/current/index.html).
+10. **C.** Measured on a Mac: the core lab used about 1.1 GB, and the whole lab with Wazuh about 6.2 GB of Docker's 8. A is wrong: Wazuh runs inside the sealed lab and sends nothing out. B is wrong: Wazuh is open source with no time limit. D is wrong: routing isn't slowed by Wazuh; memory is the limit. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Wazuh documentation](https://documentation.wazuh.com/current/index.html).
 
 </details>
 
