@@ -11,6 +11,22 @@
 
 *A Panaversity bootcamp (course code FDE-561), the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/) for networking and cyber security. It stands alone: you need no other bootcamp first. It prepares you for **PCCD-F**, Panaversity Certified Cyber Defender: Foundations, and through it for Cisco's **CCNA** and CompTIA's **SecAI+**.*
 
+**Defend yourself and your country, and build a career doing it.** You build your own AI security team, in your own sealed lab:
+
+- 🔵 **Sentinel**, your AI defender: it watches around the clock, investigates alerts and recommends action.
+- 🔴 **Raider**, your safe practice attacker, so your drills are truly AI against AI.
+- 🧑‍💻 **You**, the person who approves every change and stays in charge.
+
+| At a glance | |
+| --- | --- |
+| **How you learn** | Find the weakness, test it, fix it, prove the fix, detect the next one |
+| **Size** | 37 steps, 8 milestones, 7 recorded defences |
+| **Prepares you for** | Panaversity PCCD-F, Cisco CCNA and CompTIA SecAI+ |
+| **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
+| **What you need** | A laptop with 16 GB of memory, free security tools and one paid Claude plan (Pro or above) |
+| **Pace** | On your own, or in a class of 15 weekly sessions |
+| **Start** | [Open Step 00](step-00-ready-scoped-and-sworn/) |
+
 > [!IMPORTANT]
 > **A whole country, at once.** In the last weeks of 2026 a wave of cyberattacks hit more than twenty of Australia's biggest organisations: supermarkets left with empty shelves and online orders frozen into 2027, a major bank's app knocked offline, a fertility clinic, hospitals, and federal and state departments breached, the personal data of millions exposed ([real cases](docs/real-cases.md#the-december-2026-australian-wave)). The same two-month surge hit the United States, France and Germany. Officials and analysts blamed no single state and pointed to widely available AI attack tools, which put the power of a skilled team in anyone's hands. That doesn't make every attack in the wave an AI attack: AI use hasn't been shown in each case, and no one has established a single coordinated campaign. Closer to home, the Bank of Khyber in Pakistan reported about PKR 160 million taken in an AI-driven attack ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)), and a year earlier Anthropic found attackers using Claude Code for 80 to 90 percent of an espionage campaign, advising defenders to apply AI in return ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)). **AI that scans, guesses passwords, writes lures and moves money runs faster than any team of people can watch**. This bootcamp's thesis is that only defenders who work with AI can keep up. It is a thesis you test, not a promise: in step 22 you measure where your AI defender beats plain rules and where it doesn't.
 
@@ -139,6 +155,8 @@ Anyone who passes [Step 00](step-00-ready-scoped-and-sworn/)'s readiness checks:
 **Your computer:** a Windows laptop or a Mac with 16 GB of memory, used as it is: no dual boot and no reinstall. [Set up your computer](docs/set-up-your-computer.md) has the directions for both.
 
 It leads to work as a network engineer, security analyst, penetration tester or security-minded forward deployed engineer, to running security for small and mid-size firms, and to selling them security AI Workers like Sentinel.
+
+**How your work gets seen.** You finish with a public portfolio: a fork with a tested fix and a detection rule for each attack, a professional report and seven recorded defences. Graded work counts toward the [Official All Pakistan AI Talent Ranking](https://github.com/panaversity/learn-mcp/blob/main/RANKING.md), which Panaversity uses to choose engineers to deploy to its clients and which is open to employers looking for talent. A place in the ranking is an opportunity, not a promise of a job.
 
 **Where the work is.** Regulators are pushing banks to upgrade. In India, the Reserve Bank and SEBI have issued frameworks for critical financial firms, and a Kotak Institutional Equities report, as reported by the [Indian Express on 20 December 2026](https://indianexpress.com/article/explained/explained-sci-tech/threat-cyber-attacks-ai-opportunity-indian-it-11013488/), calls the work "somewhat of an emergency in select cases". The same report says four firms (Accenture, Deloitte, EY and PwC) hold 42% of the global cybersecurity services market, and Indian IT firms 5.5%. That leaves room for small, specialised teams that bring their own security AI Workers. These are the report's figures, not the bootcamp's, and it also warns that client budgets will be clearer only after January 2027. The same engineer's video describes what stood out in one recent hire at a company that runs an AI SOC: they had built their own AI SOC at home. Sentinel is that portfolio piece, running against a lab you can show an employer.
 
