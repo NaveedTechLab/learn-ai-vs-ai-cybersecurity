@@ -1,0 +1,10 @@
+# The AI red-team toolbox. Unlike the lab, it needs the internet: its targets are your own Workers on
+# workers.dev (listed in SCOPE.md) and your model provider. The scope guard checks every target.
+# Keys go in lab/secrets/airt.env, which you write yourself (never in the chat, never committed).
+name: valmora-airt
+services:
+  airt:
+    image: valmora/airt:2027.03
+    container_name: valmora-airt
+    env_file: [ { path: ../../secrets/airt.env, required: false } ]
+    volumes: [ "../../../evidence-airt:/work" ]

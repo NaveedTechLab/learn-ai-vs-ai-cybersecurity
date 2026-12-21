@@ -1,0 +1,43 @@
+# Network sensors for steps 14 and 22. They share hq-rtr's network (no network of their own),
+# so they see everything that crosses head office's router, and nothing outside the lab.
+# Start after the lab: lab/up.sh --soc --with ids. Logs go to lab/ids-logs/ (git-ignored).
+name: valmora-ids
+services:
+  suricata:
+    image: valmora/suricata:2027.03
+    container_name: valmora-suricata
+    network_mode: "container:clab-valmora-hq-rtr"
+    cap_add: [ NET_ADMIN, NET_RAW, SYS_NICE ]
+    volumes:
+      - ../../ids-logs/suricata:/logs
+      - ../../../detections/suricata:/rules/local:ro
+  zeek-edge:
+    image: zeek/zeek:8.0.12
+    container_name: valmora-zeek-edge
+    network_mode: "container:clab-valmora-hq-rtr"
+    cap_add: [ NET_ADMIN, NET_RAW ]
+    working_dir: /logs
+    command: [ "zeek", "-C", "-i", "eth5", "local" ]
+    volumes: [ "../../ids-logs/zeek-edge:/logs" ]
+  zeek-lan:
+    image: zeek/zeek:8.0.12
+    container_name: valmora-zeek-lan
+    network_mode: "container:clab-valmora-hq-rtr"
+    cap_add: [ NET_ADMIN, NET_RAW ]
+    working_dir: /logs
+    command: [ "zeek", "-C", "-i", "eth1", "local" ]
+    volumes: [ "../../ids-logs/zeek-lan:/logs" ]
+  # Ships Suricata's alerts to Wazuh (only when the SOC runs: tools/ids/up.sh starts it with --profile soc).
+  # Wazuh 5's manager has no log collector of its own, so an agent beside the sensors reads eve.json.
+  wazuh-agent:
+    image: wazuh/wazuh-agent:5.0.0
+    container_name: valmora-ids-agent
+    profiles: [ soc ]
+    network_mode: "container:clab-valmora-hq-rtr"   # reaches the manager (10.67.0.10) over hq-rtr's SOC link
+    env_file: [ ../../secrets/wazuh/agent.env ]     # a one-off enrolment token, written by tools/ids/up.sh
+    environment: [ WAZUH_AGENT_NAME=hq-ids ]
+    volumes:
+      - ids-agent-etc:/var/ossec/etc
+      - ../../ids-logs/suricata:/var/log/suricata:ro
+volumes:
+  ids-agent-etc: {}

@@ -1,0 +1,33 @@
+# Costs and accounts
+
+**Every security tool in the default path is free,** and the lab runs on the laptop you already have. What can cost money:
+
+| Item | Cost | Notes |
+| --- | --- | --- |
+| Claude plan | Paid (Pro or above) on the tested route | The Code tab, where commands run, needs a paid plan |
+| Sentinel's model calls | Small, and capped | Sentinel's one running cost. Every step sets a budget; recorded alerts in tests cost nothing; live runs are capped |
+| Cloudflare | Free plan covers the build | Workers, Queues, Durable Objects, Workflows, D1 |
+| Neon | Free plan covers the build | Delete each step's branch once it is graded, except milestone steps |
+| CCNA and SecAI+ | Paid exams | Booked only after you pass PCCD-F's matching paper |
+| PCCD-F | Fee to be announced | |
+| Optional | Cisco Packet Tracer and CML-Free are free; the Windows AD track may need a short-lived cloud lab you delete after step 17 | |
+
+**The zero-cost route** (OpenCode with a free hosted or local model for the agent and for Sentinel) is planned to cost nothing, and is still being tested end to end. If you take it, show that Step 00's fence tests and every drill pass on it.
+
+## Bootcamp-only accounts
+
+Use **bootcamp-only** Cloudflare, Neon and model-provider accounts or projects, with a monthly spending limit on the model key:
+
+- nothing you build or break here sits beside real work or real data;
+- a leaked key can only reach the bootcamp;
+- you can delete everything at the end.
+
+Keep production credentials, and your employer's VPN or tools, off the laptop you use for the lab where you can, and never connect them while the lab runs.
+
+## Clean up
+
+At the end: delete your Workers, Queues, D1 databases and Neon branches (Claude lists them; you delete what's no longer graded), revoke API keys, run `lab/down.sh` and remove the lab's images with Docker Desktop's **Images** view.
+
+---
+
+[Back to the README](../README.md)

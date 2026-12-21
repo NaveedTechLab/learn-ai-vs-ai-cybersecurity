@@ -1,0 +1,21 @@
+# BloodHound CE (step 17): reads the JSON that the collector in Kali gathered from the lab directory.
+# Not a lab target and not on the lab network. Published on 127.0.0.1 only.
+name: valmora-bloodhound
+services:
+  app-db:
+    image: postgres:18
+    env_file: [ ../../secrets/bloodhound.env ]
+    volumes: [ bh-db:/var/lib/postgresql ]
+    healthcheck:   # BloodHound exits if its database isn't ready yet, so it waits for this
+      test: [ "CMD-SHELL", "pg_isready -U bloodhound -d bloodhound -h 127.0.0.1" ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  bloodhound:
+    image: specterops/bloodhound:latest   # pinned in build-images.sh once tested
+    env_file: [ ../../secrets/bloodhound.env ]
+    depends_on:
+      app-db: { condition: service_healthy }
+    ports: [ "127.0.0.1:8080:8080" ]
+volumes:
+  bh-db: {}

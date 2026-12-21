@@ -1,0 +1,129 @@
+# Wazuh 5, single node, on the internal SOC network (10.67.0.0/24): no route out and no published ports.
+# Claude reaches it through its API from inside the SOC network (docker exec), and Sentinel through the lab bridge.
+# soc-up.sh writes its certificates and passwords to lab/secrets/wazuh/ (never committed) before the first start.
+# Based on wazuh-docker v5.0.0 single-node, with its ports removed and its files moved to lab/secrets/wazuh/.
+name: valmora-soc
+services:
+  wazuh.manager:
+    image: wazuh/wazuh-manager:5.0.0
+    hostname: wazuh.manager
+    container_name: valmora-wazuh-manager
+    depends_on:
+      wazuh.indexer: { condition: service_healthy }
+    healthcheck:
+      test: [ "CMD", "/var/wazuh-manager/bin/wazuh-manager-control", "status" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 655360, hard: 655360 }
+    secrets: [ { source: manager_credentials, target: wazuh-credentials } ]
+    environment:
+      - WAZUH_INDEXER_HOSTS=wazuh.indexer:9200
+      - WAZUH_NODE_NAME=manager
+      - WAZUH_CLUSTER_NODES=wazuh.manager
+      - WAZUH_CLUSTER_BIND_ADDR=wazuh.manager
+    volumes:
+      - wazuh_api_configuration:/var/wazuh-manager/api/configuration
+      - wazuh_etc:/etc/wazuh-manager
+      - wazuh_logs:/var/wazuh-manager/logs
+      - wazuh_queue:/var/wazuh-manager/queue
+      - wazuh_var_multigroups:/var/wazuh-manager/var/multigroups
+      - wazuh_data:/var/wazuh-manager/data
+      - ../secrets/wazuh/certs/root-ca.pem:/etc/wazuh-manager/ca/root-ca.pem:ro
+      - ../secrets/wazuh/certs/root-ca.pem:/etc/wazuh-manager/certs/root-ca.pem:ro
+      - ../secrets/wazuh/certs/root-ca.pem:/etc/wazuh-manager/certs/indexer-ca.pem:ro
+      - ../secrets/wazuh/certs/manager-remoted.pem:/etc/wazuh-manager/certs/remoted.pem:ro
+      - ../secrets/wazuh/certs/manager-remoted-key.pem:/etc/wazuh-manager/certs/remoted-key.pem:ro
+      - ../secrets/wazuh/certs/manager-apid.pem:/etc/wazuh-manager/certs/apid.pem:ro
+      - ../secrets/wazuh/certs/manager-apid-key.pem:/etc/wazuh-manager/certs/apid-key.pem:ro
+      - ../ids-logs:/var/log/valmora-ids:ro   # Suricata's eve.json and Zeek's logs, once lab/up.sh --with ids runs
+    networks:
+      soc: { ipv4_address: 10.67.0.10 }   # agents in the lab enrol with this address (hq-rtr routes to it)
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:5.0.0
+    hostname: wazuh.indexer
+    container_name: valmora-wazuh-indexer
+    secrets: [ { source: indexer_credentials, target: wazuh-credentials } ]
+    environment:
+      - OPENSEARCH_JAVA_OPTS=-Xms${INDEXER_HEAP_SIZE:-2g} -Xmx${INDEXER_HEAP_SIZE:-2g}   # below 2 GB the indexer refuses the manager (HTTP 429)
+      - bootstrap.memory_lock=true
+      - network.host=0.0.0.0
+      - node.name=wazuh.indexer
+      - cluster.initial_cluster_manager_nodes=wazuh.indexer
+      - discovery.seed_hosts=wazuh.indexer
+      - node.max_local_storage_nodes=1
+      - plugins.security.allow_default_init_securityindex=true
+      - NODES_DN=CN=wazuh.indexer,OU=Wazuh,O=Wazuh,L=California,C=US
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fks https://localhost:9200/_plugins/_security/health | grep -q '\"status\":\"UP\"'" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - ../secrets/wazuh/certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro
+      - ../secrets/wazuh/certs/indexer-key.pem:/usr/share/wazuh-indexer/config/certs/indexer-key.pem:ro
+      - ../secrets/wazuh/certs/indexer.pem:/usr/share/wazuh-indexer/config/certs/indexer.pem:ro
+      - ../secrets/wazuh/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro
+      - ../secrets/wazuh/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro
+    networks: [ soc ]
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:5.0.0
+    hostname: wazuh.dashboard
+    container_name: valmora-wazuh-dashboard
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "-k", "-s", "-o", "/dev/null", "https://localhost:443/app/login" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    secrets: [ { source: dashboard_credentials, target: wazuh-credentials } ]
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - OPENSEARCH_HOSTS=https://wazuh.indexer:9200
+      - WAZUH_API_URL=https://wazuh.manager
+      - SERVER_SSL_CERTIFICATE=/usr/share/wazuh-dashboard/config/certs/dashboard.pem
+      - SERVER_SSL_KEY=/usr/share/wazuh-dashboard/config/certs/dashboard-key.pem
+      - OPENSEARCH_SSL_CERTIFICATE_AUTHORITIES=/usr/share/wazuh-dashboard/config/certs/indexer-ca.pem
+      - WAZUH_API_CA=/usr/share/wazuh-dashboard/config/certs/manager-ca.pem
+    volumes:
+      - ../secrets/wazuh/certs/dashboard.pem:/usr/share/wazuh-dashboard/config/certs/dashboard.pem:ro
+      - ../secrets/wazuh/certs/dashboard-key.pem:/usr/share/wazuh-dashboard/config/certs/dashboard-key.pem:ro
+      - ../secrets/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/config/certs/indexer-ca.pem:ro
+      - ../secrets/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/config/certs/manager-ca.pem:ro
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/config
+      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+    depends_on:
+      wazuh.indexer: { condition: service_healthy }
+      wazuh.manager: { condition: service_healthy }
+    networks: [ soc ]
+
+secrets:
+  indexer_credentials: { file: ../secrets/wazuh/credentials/indexer.env }
+  manager_credentials: { file: ../secrets/wazuh/credentials/manager.env }
+  dashboard_credentials: { file: ../secrets/wazuh/credentials/dashboard.env }
+
+networks:
+  soc:
+    name: valmora-soc
+    external: true
+
+volumes:
+  wazuh_api_configuration: {}
+  wazuh_etc: {}
+  wazuh_logs: {}
+  wazuh_queue: {}
+  wazuh_var_multigroups: {}
+  wazuh_data: {}
+  wazuh-indexer-data: {}
+  wazuh-dashboard-config: {}
+  wazuh-dashboard-custom: {}

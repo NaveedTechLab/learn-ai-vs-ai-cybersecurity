@@ -1,0 +1,45 @@
+# How the agent drives each tool
+
+An AI coding agent is not a connector to every product. It reaches a tool in one of four ways, and each step's **How Claude reaches the tools** table says which one it uses, so you know how Claude gets to a tool before you ask it to.
+
+| Way | How the agent uses it | Tools in this bootcamp |
+| --- | --- | --- |
+| **Command-line program** | Builds the command, runs it, reads the output, decides the next step | nmap, tshark, Nuclei, sqlmap, ffuf, Hydra, hashcat, John, Suricata and Zeek (with their logs), garak, Cisco IOS show commands over SSH, `vtysh` on the lab's routers |
+| **Library** | Writes a short script that uses it, runs it and reads the result | PyRIT, NeMo Guardrails, LLM Guard, Llama Guard (Python, used as they come); your own TypeScript |
+| **REST API** | Calls the product's API with a key you provide, kept out of the chat | Wazuh, NetBox, GoPhish, Velociraptor, BloodHound CE; at work, Splunk, CrowdStrike and Defender |
+| **MCP server** | Sees the tools, their inputs and descriptions, and calls them directly | The SIEM, NetBox's MCP server, Sentinel's own MCP server |
+
+A tool with none of these, only a screen or a graph (Maltego, Packet Tracer, some forensic screens), can't be driven by the agent: you export its data and the agent reads the export.
+
+## Three working rules
+
+Taught in Step 00 and checked in every step:
+
+1. **Machine-readable output to a file.** Large scans and searches flood the agent's context, so commands write XML or JSON to a file (`nmap -oX`, `nuclei -jsonl`, `tshark -T json`), and the agent reads the file a part at a time. Raw output goes in the step's `evidence/raw/` (git-ignored); the summary you commit.
+2. **Never an interactive prompt.** Every command uses its non-interactive flags (`sqlmap --batch`), and Metasploit runs from a resource script, so the agent never hangs waiting for a password or a question.
+3. **The command line for attacking, MCP for defending,** where it exists. Attack tools are already command-line tools; defence products return structured data through an MCP server or an API.
+
+## Where each agent keeps its settings
+
+- **Claude Code** (the Code tab): MCP servers in `.mcp.json` at the fork's root, permissions and hooks in `.claude/settings.json`. This repo ships the settings; you add MCP servers as the steps say.
+- **Every attack tool** runs only inside the lab's Kali container: `docker exec clab-valmora-kali <tool> ...`. The scope guard checks every target ([safety and scope](safety-and-scope.md)).
+
+## Other agents
+
+Every step is written and tested for Claude. **Codex** (OpenAI, in the Codex app or ChatGPT's desktop app) and **OpenCode** (any model, including free and local ones) are optional. They read `AGENTS.md`, and the prompts are plain enough to work in them, but the rails must be set up in each agent's own settings before step 1:
+
+- a scope check before every shell command, using that agent's own hook or plugin mechanism, that calls `.claude/hooks/scope-guard.mjs` (it reads a command on its standard input and answers allow, ask or deny);
+- the same deny-list (no attack tools on the laptop, no commits or pushes);
+- approval for every command.
+
+Then run Step 00's three fence tests with that agent and record them. Using two agents is encouraged in the drills: one attacks as Raider, the other defends beside Sentinel. Sentinel and Raider run on Claude by default; if you run them on another model, show the same drills pass.
+
+## Studied, never run
+
+- **Shodan and Maltego** look at the real internet and at real people, which breaks the own-lab rail. You read how attackers use them and how to shrink what they would find.
+- **Cobalt Strike** is paid and widely abused in cracked copies. You learn the traces it leaves and write detections for them.
+- **Criminal AI (WormGPT-style models) and voice cloning** are shown only as recorded, consented examples.
+
+---
+
+[Back to the README](../README.md) · [Working with Claude](working-with-claude.md)

@@ -1,0 +1,134 @@
+# The adversary: an ARTEX-style campaign
+
+In 2026 the AI attacker stopped being a forecast. **ARTEX**, an open-source autonomous attack framework, was linked to breaches of banks, cloud tenants and governments within months of its release. It was built by a security researcher in China, Puhua Li (known online as Autumn-27), to help companies find their own network flaws; when criminals downloaded it in their thousands and turned it into a weapon, he took it off GitHub in October 2026 (The Wall Street Journal, 20 Dec 2026). But copies, variants and a paid version still circulate ([real cases](real-cases.md#the-ai-attack-frameworks-artex-cairn-and-strix)). ARTEX is this bootcamp's clearest lesson in dual use: the same autonomy that finds a flaw to fix can be aimed to break in, which is exactly why you build Raider under a scope guard and never run the real thing. This bootcamp prepares you for that kind of attacker.
+
+The industry now calls this kind of tool an **Agentic Offensive Framework (AOF)**: dozens of copycats followed ARTEX ([BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o)). What makes them dangerous is not new hacking skill but speed and persistence. They test many weaknesses at once, all day and all night, and they let someone with little skill attack with plain-language instructions. Researchers who found one attacker's exposed ARTEX folder (Have I Been Squatted, as reported by the BBC) counted **166 short instructions that drove more than 120,000 actions**. The instructions included "high and critical vulnerabilities only" and "be thorough, miss nothing", and the logs show passwords and private data taken from a university. That ratio is why one person on call can't keep up, and why Sentinel watches for the behaviour rather than for the person behind it.
+
+**Not every "AI-enabled" attack is an AOF.** Some attackers use ordinary chatbots for research and translation, some attacks use no AI at all, and much of the current wave is the ransomware and extortion defenders already know. Name what the evidence shows. In step 32's incident report, "AI-enabled" is a finding you back with logs (the speed, the retries, the calls to a model API), never a label you add because it is in the news.
+
+**Raider emulates ARTEX's behaviour, never its code.** Every behaviour below comes from public reporting. Raider (Claude, held inside `SCOPE.md` by the scope guard) reproduces it in your own lab, from a drill plan you approve. No one in this bootcamp downloads or runs ARTEX, Cairn or any fork of them ([ETHICS.md](../ETHICS.md)).
+
+## What an ARTEX-style campaign does, and where you stop it
+
+| # | Reported behaviour | Where you build the defence | Where Raider emulates it |
+| --- | --- | --- | --- |
+| 1 | An operator sets one goal; AI agents plan, run tools, track findings and retry on their own, against many targets at once (FBI, as reported) | Steps 12 and 31: Sentinel's sweep and night shift, which work at machine speed too | Every drill from step 15 |
+| 2 | Goes for less-watched places: supplier portals, legacy systems, third-party connections (as reported in The Conversation) | Step 13 (the asset list, forgotten systems included), step 21 (suppliers and the supply chain) | Steps 15 and 21 |
+| 3 | Hunts for exposed secrets, for example keys on public GitHub, and uses them to move into cloud tenants (GitGuardian; Amazon, as reported by Axios) | Step 21 (secrets out of code, least-privilege keys), step 26 (AI keys and the model gateway) | Step 21 |
+| 4 | Reaches privileged access fast: minutes, by Microsoft's account; under three hours in the Storm-0940 case (Huntress, as reported) | Steps 17 and 19 (the directory, admin rights, segmentation), step 30 (maker-checker for power) | Steps 17, 19 and 22 |
+| 5 | Steals AI model credentials (Amazon, as reported by Axios) | Steps 26 and 27 (AI keys, the gateway, red-team CI) | Step 26 |
+| 6 | Rewrites a failed request and retries at once; uses a new credential almost as soon as it has it; hops between servers, so blocking addresses helps only briefly (as reported in The Conversation) | Step 22: the three "autonomous agent" rules, which key on behaviour, not addresses | Step 22's replay |
+| 7 | Hits banks: data on about 67,000 people taken from South Korean financial institutions (Trellix, as reported) | Milestone 6: OTP, account takeover, mules and the insider | Steps 28 to 30 |
+
+**The defender's advantage.** Autonomous attacks are noisy: bursts of activity across many hosts, fast retries, credentials used instantly. A detector that watches behaviour can hear them, and Sentinel answers in seconds, not hours. That is the bootcamp's theme: only AI can defend against AI, with people approving what it does.
+
+## Build your own AOF: meet Raider
+
+You cannot counter an autonomous attacker you have never watched work. So in this bootcamp you build one. **Raider** is your own Agentic Offensive Framework, built from tools you trust, the mirror image of the Sentinel you built in Milestone 2.
+
+Raider is a small agent loop that lives in a `raider/` folder in your fork. You give it one goal in plain language ("get domain admin on Valmora HQ", "find and use an exposed secret"), and from there it runs on its own: Claude plans, drives legitimate offensive tools (nmap, Nuclei, Metasploit, `ffuf`, and the AI red-team tools from the `airt` group), reads each tool's output, decides the next move, rewrites a failed request and retries, and hops from host to host, logging every action with a timestamp. That is the ARTEX ratio you read about, 166 instructions becoming 120,000 actions, reproduced from code you wrote and can read.
+
+Three things keep it safe, and they are the lesson:
+
+- **It runs only inside the sealed lab.** The containerlab network has no route out (step 00's network seal), so Raider can reach Valmora's machines and nothing else.
+- **The scope guard is the backstop.** The `scope-guard` hook reads `SCOPE.md` and blocks any target outside the lab and any AI red-team tool outside the `valmora-airt` container, even if the loop asks for it. Belt and braces: the seal stops the packets, the hook stops the command.
+- **You approve the goal and the plan, then let it run.** You do not approve every command; that would not be an AOF. You approve what Raider is told to achieve and the plan it proposes, and then you watch it run autonomously and read its log afterwards. Every run ends in the loop: find, attack, fix, prove, detect ([the loop](the-loop.md)).
+
+You build Raider in step 15 and drive it harder each milestone, until the capstone (step 33), where it runs a full autonomous campaign against a second company and you score what Sentinel caught.
+
+## Study the real ARTEX, never run it
+
+Building Raider teaches you how an AOF behaves. Studying the real ARTEX teaches you to recognise and hunt *it*. You do the second from the evidence, not by running the tool.
+
+The real ARTEX was taken offline by its author in October 2026 after it was linked to bank breaches; what circulates now is unsigned forks that researchers have found to be backdoored, that act with little oversight, and that are illegal to possess in many countries, Pakistan included ([ETHICS.md](../ETHICS.md)). Running one would be the exact "execute this unknown file" move this bootcamp teaches you to refuse. So you dissect it instead:
+
+- **Its techniques.** Walk the FBI's ATT&CK map below and the ASD and Canada reports, and for each technique say whether Raider can reproduce it in your lab and which of your rules would catch it.
+- **Its fingerprints.** Learn the signs of a live ARTEX or AOF console on a network you defend: an exposed operator console on an unexpected port (step 22 checks 8000 and 8080), high-frequency sequential requests, and unexpected outbound calls to AI model APIs. GitGuardian published fingerprints of exposed consoles; you use them to hunt, never to connect to one.
+- **Its own words.** Read the leaked attacker log (the 166 instructions, "high and critical only", "be thorough, miss nothing") as a defender: what in it would have shown up in your logs, and when.
+
+## What the FBI and ASD add
+
+Two government advisories now describe these tools first-hand: the FBI's [public service announcement I-120526-PSA](https://www.ic3.gov/PSA/2026/PSA261205) (5 December 2026, following a 13 November product on ARTEX) and the Australian Signals Directorate's [recent experiences of AI-enabled offensive security tools](https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools). They confirm the behaviours above and add these:
+
+| Reported by | Behaviour | Where you stop it |
+| --- | --- | --- |
+| FBI | Certificate-transparency and subdomain enumeration, then DNS and service discovery | Step 13 (know your own surface first), step 15 |
+| FBI | Probing sign-in services (federation, cloud directory, mail), password spraying through proxies, browser-automated logins that harvest CSRF tokens | Step 17 (passwords and the directory), step 29 (account takeover), step 22 |
+| FBI | Creating many accounts in seconds; abusing service accounts and API tokens instead of malware | Step 11 (Sentinel's own roles and records), step 19, step 29 (rate limits and holds) |
+| FBI | Hidden prompt injection into internal AI tools that read emails or invoices | Steps 24 and 25: Valmora's support worker |
+| FBI | Chaining small misconfigurations into admin access | Steps 13 and 19 (hardening and segmentation), step 27 (continuous testing) |
+| FBI | User agents that contain "artex", or claim to be "authorized" or a "security-scan"; sequentially numbered files and account names | Step 22: a rule on user agents and naming patterns (an attacker can change them, so it supplements the behaviour rules) |
+| ASD | Supplier and service-provider pivots; lessons reused from one intrusion in the next; moves from on-premises to cloud through identities and APIs, with a focus on non-human identities | Step 21 (suppliers and cloud), step 26 (AI keys), step 30 (the insider and privileged access) |
+
+**Their advice, mapped to the bootcamp.** The FBI's seven recommendations and ASD's five mitigations line up with work you already do:
+
+| Advice | Where you do it |
+| --- | --- |
+| Reduce the external attack surface; keep admin interfaces off the internet (FBI); segment and segregate (ASD) | Steps 6, 13 and 19 |
+| Harden identity: least privilege, watch credential and role changes (FBI, ASD); phishing-resistant MFA (ASD) | Steps 13, 17, 19 and 30 |
+| Protect applications: rate limits, transaction thresholds, alerts on sequential record lookups, server-side authorisation, rotate exposed secrets (FBI) | Steps 16, 21 and 29 |
+| Automate containment: revoke compromised credentials and isolate systems automatically; short-lived, task-specific tokens (FBI); prepare for rapid response (ASD) | Steps 31 and 32: Sentinel's approved playbooks and the runbook |
+| Protect AI tools: nothing that reads untrusted input pays, changes records or settings without a person's approval (FBI) | Steps 24 and 25, and Sentinel's own approval rule |
+| Test continuously, not only once a year (FBI) | Step 27: the AI red team in CI, and every Raider drill |
+| Detect behaviour, not just signatures (ASD); keep sign-in, audit and SIEM records (FBI) | Steps 14 and 22 |
+
+## The FBI's ATT&CK map of ARTEX
+
+The FBI's FLASH report [Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf) (FLASH-20261113-001, 13 November 2026) lists the MITRE ATT&CK techniques seen in ARTEX intrusions. It also confirms how ARTEX works: an open-source, multi-agent platform written in Go, with no model of its own, calling outside model providers; malicious use since at least August 2026; more than 1,600 exposed consoles by early November. Raider's drill plans and your detections use this map. The techniques you can reproduce in Valmora HQ are emulated; the ones that need a real cloud tenant are studied.
+
+| Phase | Techniques the FBI lists (selection) | In Valmora HQ |
+| --- | --- | --- |
+| Reconnaissance | Active scanning (T1595), cloud and account discovery (T1580, T1087.004, T1526) | Step 15 emulates the scanning; cloud discovery is studied (step 21) |
+| Initial access | Public-facing application exploits (T1190), valid accounts (T1078), external remote services (T1133), supply chain and trusted relationships (T1195, T1199), credentials in files (T1552.001), for example hard-coded admin passwords in a web app's JavaScript | Steps 15, 16 and 21 |
+| Foothold | Web shells (T1505.003), added cloud credentials (T1098.001), masquerading (T1036.005), tool transfer (T1105) | Steps 16 and 20 |
+| Privilege escalation | Token manipulation (T1134.001), cloud metadata credentials (T1552.005), forged tokens (T1606), Kerberoasting (T1558.003) | Step 17 (Kerberoasting against the lab directory); the cloud ones are studied |
+| Internal reconnaissance | Security-software and password-store discovery (T1518.001, T1555), domain account discovery (T1087.002) | Steps 17 and 20 |
+| Lateral movement | Pass the ticket and pass the hash (T1550.003, T1550.002), remote management (T1021.006), name-resolution poisoning (T1557.001) | Steps 17 and 19 |
+| Collection | Mail and cloud storage collection (T1114.002, T1530), local data and staging (T1005, T1074) | Step 21; staging is caught in step 22 |
+| Command and control | Proxies and tunnelling (T1090, T1572), web protocols (T1071.001) | Steps 14 and 22 (the sensors) |
+
+**One indicator matters most to this bootcamp.** Among its network signs the FBI lists *unexpected outbound calls to AI model APIs*: the attacker's agents talk to a model from inside the victim's network. In Valmora's lab nothing but Sentinel's bridge and the support worker should ever call a model, so in step 22 one of your rules flags any other machine that does. The FBI also lists high-frequency sequential requests against sign-in and search pages, and web shells in unexpected paths.
+
+## What Canada adds
+
+The Canadian Centre for Cyber Security's bulletin [Agentic artificial intelligence is accelerating cyber attacks](https://www.cyber.gc.ca/sites/default/files/cyber-threat-bulletin-agentic-ai-accelerating-cyber-attacks.pdf) names ARTEX in the Storm-0940 campaign and makes two judgements worth remembering. Today's AI-enabled attacks are noisy enough for good defenders to detect, but they will likely become more targeted and harder to see, so build behaviour detection while the signal is loud. And basic security still works: AI raises the cost of weak controls and slow decisions. Humans still choose the targets; the agents do the rest.
+
+Its advice for organisations and critical infrastructure is close to Valmora's step 32 runbook, item by item:
+
+| Cyber Centre advice | Where you do it |
+| --- | --- |
+| Decide in advance who may isolate systems, and pre-authorise isolation | Step 32 (the runbook) and step 31 (Sentinel's approved playbooks) |
+| Know the minimum essential functions; plan which services can be reduced; test manual operation | Step 32's kill switch: app and internet banking off, branches and ATMs on |
+| Keep trusted offline copies of key software and configurations; test restoring before reconnecting | Step 7 (every config in git, generated and checked), step 32 |
+| Phishing-resistant MFA, limited access, review third-party cloud app access, patch what faces the internet, keep and watch logs | Steps 13, 17, 19, 21 and 14 |
+| Report incidents to the national centre and to police | Step 32's draft notifications (your own country's bodies) |
+
+The Canadian government also published a citizens' [digital disruption checklist](https://krdo.com/news/2026/12/17/canada-issues-emergency-checklist-as-it-warns-of-ai-enabled-cyberattacks/) (keep some cash and printed records, use a password manager and MFA), a reminder that a bank's outage reaches its customers' daily lives.
+
+Canada's [National Cyber Threat Assessment 2027-2028](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) (issued 5 November 2026, updated 15 December) sets these attacks in the bigger picture for the next two years. Its judgement on AI is that it is "fundamentally changing the global cyber landscape" for attackers and defenders alike, and its theme on accelerating technology says three things a bank defender should take from it:
+
+- **AI agents are already in use.** Since October 2026 the Cyber Centre has seen a significant increase in attackers using AI agents, against the Government of Canada and worldwide, and judges that agentic AI will almost certainly lower the barrier to attack. That is the reason for Sentinel (steps 9 to 14) and for the behaviour rules in step 22.
+- **Ransomware stays the costliest threat.** It will very likely keep causing significant financial harm. Three groups carried out just under half of the ransomware seen against Canada in 2025, one of them a quarter on its own: step 20 (endpoints), step 31 (the night shift) and step 32 (restore before you reconnect).
+- **Payments depend on someone else's systems.** An attack on a payment-processing provider could reach far beyond its target, and a country's consumer economy depends on foreign payment systems. In Valmora's terms that is a third-party risk: step 21 (supply chain) and step 32's runbook, which plans which services keep running when a provider fails.
+
+The same assessment reports C$704 million lost to fraud by 27,693 victims in 2025, half of it investment fraud (Canadian Anti-Fraud Centre figures). Milestone 6 is where you defend the customer side of that.
+
+## The ARTEX readiness scorecard
+
+At the end of the capstone (step 33) you score your capstone company against the seven behaviours above and against the FBI's ATT&CK map: for each technique you can reproduce in your capstone lab, say which rule detects it. For each one, write **Detected** (with the rule and the time to detect), **Blocked** (with the control and the test that proves it), or **Gap** (with the owner and the date it closes). The scorecard goes in `capstone/artex-readiness.md` and into the production-readiness assessment you hand the client.
+
+## Sources
+
+- [BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o): the surge in attacks since November, the AOF name, the 166-instruction log and the advice.
+- [The Conversation, 13 Dec 2026](https://theconversation.com/what-is-artex-a-cybersecurity-expert-explains-hackers-new-ai-powered-tool-299078): what ARTEX is, the attacks linked to it, the FBI's advice and the signals defenders watch for.
+- [Axios, 18 Nov 2026](https://www.axios.com/2026/11/18/ai-hacking-tools-artex-cairn): the FBI warning and Amazon's report.
+- [GitGuardian](https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/): the takedown, the forks and the fingerprints of exposed consoles.
+
+- [FBI FLASH-20261113-001, 13 Nov 2026](https://www.ic3.gov/CSA/2026/261113.pdf): what ARTEX is, its timeline and the ATT&CK techniques seen in intrusions.
+- [FBI, I-120526-PSA, 5 Dec 2026](https://www.ic3.gov/PSA/2026/PSA261205): behaviours, indicators and seven recommendations.
+- [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/sites/default/files/cyber-threat-bulletin-agentic-ai-accelerating-cyber-attacks.pdf): judgements and recommended actions.
+- [Canadian Centre for Cyber Security, National Cyber Threat Assessment 2027-2028](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028): the two-year outlook, AI agents, ransomware and payment dependence.
+- The Wall Street Journal, 20 Dec 2026 (Robert McMillan and Alexander Saeedy): ARTEX's origin and its author, Puhua Li (Autumn-27). Paywalled, so cited from reporting, not linked.
+- [Australian Signals Directorate](https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools): behaviours, detection signals and five mitigations.
+
+News reports are cited as reports, not proof of exactly how each attack worked; the five government documents are the primary sources. The FBI's list of attacker IP addresses is left out on purpose: the FBI warns they may be reassigned to harmless services, and the bootcamp detects behaviour, not addresses.

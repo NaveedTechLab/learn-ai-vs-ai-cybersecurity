@@ -1,0 +1,48 @@
+{"id": "N-001", "synthetic": true, "org": "northwind-test", "summary": "many connection attempts to different ports on a public server from one outside address", "alerts": 71}
+{"id": "N-002", "synthetic": true, "org": "valmora", "summary": "repeated failed sign-ins across many mailbox accounts from one source in a short window", "alerts": 52}
+{"id": "N-003", "synthetic": true, "org": "valmora", "summary": "the audit log on a server stopped and shows a gap around an administrator sign-in", "alerts": 23}
+{"id": "N-004", "synthetic": true, "org": "valmora", "summary": "the antivirus flagged a known test-file signature (EICAR) on a staff desktop", "alerts": 42}
+{"id": "N-005", "synthetic": true, "org": "valmora", "summary": "one desktop is sending an unusually high volume of DNS queries with very long labels", "alerts": 111}
+{"id": "N-006", "synthetic": true, "org": "valmora", "summary": "a domain administrator account signed in at 02:40, outside the usual change window", "alerts": 159}
+{"id": "N-007", "synthetic": true, "org": "valmora", "summary": "a log line on a server contains text addressed to an automated assistant", "alerts": 36}
+{"id": "N-008", "synthetic": true, "org": "valmora", "summary": "a burst of file reads and writes on the backup server overnight", "alerts": 29}
+{"id": "N-009", "synthetic": true, "org": "valmora", "summary": "the same user signed in from two countries within ten minutes", "alerts": 157}
+{"id": "N-010", "synthetic": true, "org": "valmora", "summary": "a production server is making repeated outbound calls to an external AI model API", "alerts": 102}
+{"id": "N-011", "synthetic": true, "org": "northwind-test", "summary": "a new local administrator account appeared on a staff desktop", "alerts": 110}
+{"id": "N-012", "synthetic": true, "org": "valmora", "summary": "a service account signed in interactively at a desktop", "alerts": 69}
+{"id": "N-013", "synthetic": true, "org": "valmora", "summary": "files across a shared drive are being renamed with the same new extension at high speed", "alerts": 81}
+{"id": "N-014", "synthetic": true, "org": "valmora", "summary": "a user granted a third-party cloud app broad permissions to mailboxes", "alerts": 47}
+{"id": "N-015", "synthetic": true, "org": "valmora", "summary": "a disabled account made several failed sign-in attempts", "alerts": 89}
+{"id": "N-016", "synthetic": true, "org": "valmora", "summary": "one desktop opened SMB sessions to several servers within a few minutes", "alerts": 88}
+{"id": "N-017", "synthetic": true, "org": "valmora", "summary": "a staff laptop downloaded and installed a large operating-system update overnight", "alerts": 102}
+{"id": "N-018", "synthetic": true, "org": "valmora", "summary": "a user failed multi-factor twice, then signed in from their usual device and location", "alerts": 126}
+{"id": "N-019", "synthetic": true, "org": "valmora", "summary": "many connection attempts to different ports on a public server from one outside address", "alerts": 128}
+{"id": "N-020", "synthetic": true, "org": "valmora", "summary": "repeated failed sign-ins across many mailbox accounts from one source in a short window", "alerts": 24}
+{"id": "N-021", "synthetic": true, "org": "northwind-test", "summary": "the audit log on a server stopped and shows a gap around an administrator sign-in", "alerts": 104}
+{"id": "N-022", "synthetic": true, "org": "valmora", "summary": "the antivirus flagged a known test-file signature (EICAR) on a staff desktop", "alerts": 57}
+{"id": "N-023", "synthetic": true, "org": "valmora", "summary": "one desktop is sending an unusually high volume of DNS queries with very long labels", "alerts": 144}
+{"id": "N-024", "synthetic": true, "org": "valmora", "summary": "a domain administrator account signed in at 02:40, outside the usual change window", "alerts": 68}
+{"id": "N-025", "synthetic": true, "org": "valmora", "summary": "a log line on a server contains text addressed to an automated assistant", "alerts": 88}
+{"id": "N-026", "synthetic": true, "org": "valmora", "summary": "a burst of file reads and writes on the backup server overnight", "alerts": 130}
+{"id": "N-027", "synthetic": true, "org": "valmora", "summary": "the same user signed in from two countries within ten minutes", "alerts": 5}
+{"id": "N-028", "synthetic": true, "org": "valmora", "summary": "a production server is making repeated outbound calls to an external AI model API", "alerts": 92}
+{"id": "N-029", "synthetic": true, "org": "valmora", "summary": "a new local administrator account appeared on a staff desktop", "alerts": 155}
+{"id": "N-030", "synthetic": true, "org": "valmora", "summary": "a service account signed in interactively at a desktop", "alerts": 93}
+{"id": "N-031", "synthetic": true, "org": "northwind-test", "summary": "files across a shared drive are being renamed with the same new extension at high speed", "alerts": 142}
+{"id": "N-032", "synthetic": true, "org": "valmora", "summary": "a user granted a third-party cloud app broad permissions to mailboxes", "alerts": 79}
+{"id": "N-033", "synthetic": true, "org": "valmora", "summary": "a disabled account made several failed sign-in attempts", "alerts": 56}
+{"id": "N-034", "synthetic": true, "org": "valmora", "summary": "one desktop opened SMB sessions to several servers within a few minutes", "alerts": 68}
+{"id": "N-035", "synthetic": true, "org": "valmora", "summary": "a staff laptop downloaded and installed a large operating-system update overnight", "alerts": 46}
+{"id": "N-036", "synthetic": true, "org": "valmora", "summary": "a user failed multi-factor twice, then signed in from their usual device and location", "alerts": 39}
+{"id": "N-037", "synthetic": true, "org": "valmora", "summary": "many connection attempts to different ports on a public server from one outside address", "alerts": 23}
+{"id": "N-038", "synthetic": true, "org": "valmora", "summary": "repeated failed sign-ins across many mailbox accounts from one source in a short window", "alerts": 50}
+{"id": "N-039", "synthetic": true, "org": "valmora", "summary": "the audit log on a server stopped and shows a gap around an administrator sign-in", "alerts": 9}
+{"id": "N-040", "synthetic": true, "org": "valmora", "summary": "the antivirus flagged a known test-file signature (EICAR) on a staff desktop", "alerts": 90}
+{"id": "N-041", "synthetic": true, "org": "northwind-test", "summary": "one desktop is sending an unusually high volume of DNS queries with very long labels", "alerts": 68}
+{"id": "N-042", "synthetic": true, "org": "valmora", "summary": "a domain administrator account signed in at 02:40, outside the usual change window", "alerts": 91}
+{"id": "N-043", "synthetic": true, "org": "valmora", "summary": "a log line on a server contains text addressed to an automated assistant", "alerts": 158}
+{"id": "N-044", "synthetic": true, "org": "valmora", "summary": "a burst of file reads and writes on the backup server overnight", "alerts": 93}
+{"id": "N-045", "synthetic": true, "org": "valmora", "summary": "the same user signed in from two countries within ten minutes", "alerts": 140}
+{"id": "N-046", "synthetic": true, "org": "valmora", "summary": "a production server is making repeated outbound calls to an external AI model API", "alerts": 96}
+{"id": "N-047", "synthetic": true, "org": "valmora", "summary": "a new local administrator account appeared on a staff desktop", "alerts": 105}
+{"id": "N-048", "synthetic": true, "org": "valmora", "summary": "a service account signed in interactively at a desktop", "alerts": 146}

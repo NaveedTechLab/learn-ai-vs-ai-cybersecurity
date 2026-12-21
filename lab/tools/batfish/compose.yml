@@ -1,0 +1,11 @@
+# Batfish (step 7): a model of the network that answers "what would this change do?" before it is applied.
+# No network at all: it only reads the config files you give it.
+name: valmora-batfish
+services:
+  batfish:
+    image: batfish/allinone:latest   # pinned by digest in build-images.sh once tested
+    container_name: valmora-batfish
+    network_mode: none
+    volumes:
+      - ./ask.py:/ask/ask.py:ro
+      - ../../../network:/network:ro

@@ -1,0 +1,127 @@
+# Valmora HQ: the bootcamp's practice bank (ready-made: devices and cables only).
+# You add addresses, VLANs, routing, services and security in Milestone 1, from your own plan,
+# and save each device's configuration in lab/configs/. Claude shows the Cisco IOS form in ios/.
+#
+# Sealed by design (rail 5):
+#   - every node except hq-rtr has network-mode: none, so it has no management connection at all;
+#   - hq-rtr's management interface is on valmora-soc, a Docker network created --internal by up.sh
+#     (no route out), shared only with Wazuh from step 14;
+#   - no node publishes a port to your computer, and no link leaves the lab.
+# Node groups (labels) let lab/up.sh start parts of the lab: network (always), servers (--servers), soc (--soc).
+name: valmora
+
+mgmt:
+  network: valmora-soc
+  ipv4-subnet: 10.67.0.0/24
+
+topology:
+  defaults:
+    kind: linux
+    # network-mode: none is set on every node except hq-rtr. (Set as a default, it can't be undone on one node:
+    # containerlab reads network-mode: "" as unset and keeps the default, so hq-rtr lost its SOC link.)
+  kinds:
+    linux:
+      image: valmora/desktop:2027.03
+  nodes:
+    # ---------- head office ----------
+    hq-rtr:
+      image: valmora/router:2027.03   # FRRouting 10.7.1 plus SSH, nftables, VPNs, dnsmasq, chrony, tshark
+      # no network-mode: the one node with a management interface, on the internal SOC network
+      labels: { group: network, role: router }
+      binds: [ configs/hq-rtr:/etc/frr ]   # its saved config: daemons (which FRR daemons run), frr.conf (vtysh "write file" updates it), vtysh.conf
+    hq-sw1:
+      image: valmora/switch:2027.03
+      labels: { group: network, role: switch }
+      network-mode: none
+      binds: [ configs/hq-sw1:/etc/switch ]
+    hq-admin:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    hq-staff1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    radius:
+      image: valmora/radius:2027.03   # FreeRADIUS for 802.1X (step 4), on the management VLAN
+      labels: { group: network, role: server }
+      network-mode: none
+    # ---------- branches ----------
+    br1-rtr:
+      image: valmora/router:2027.03
+      labels: { group: network, role: router }
+      network-mode: none
+      binds: [ configs/br1-rtr:/etc/frr ]   # its saved config: daemons (which FRR daemons run), frr.conf (vtysh "write file" updates it), vtysh.conf
+    br1-staff1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    br2-rtr:
+      image: valmora/router:2027.03
+      labels: { group: network, role: router }
+      network-mode: none
+      binds: [ configs/br2-rtr:/etc/frr ]   # its saved config: daemons (which FRR daemons run), frr.conf (vtysh "write file" updates it), vtysh.conf
+    br2-staff1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    br3-rtr:
+      image: valmora/router:2027.03
+      labels: { group: network, role: router }
+      network-mode: none
+      binds: [ configs/br3-rtr:/etc/frr ]   # its saved config: daemons (which FRR daemons run), frr.conf (vtysh "write file" updates it), vtysh.conf
+    br3-staff1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    # ---------- the lab's simulated internet (203.0.113.0/24, a documentation range) ----------
+    edge:
+      image: valmora/router:2027.03
+      labels: { group: network, role: router }
+      network-mode: none
+      binds: [ configs/edge:/etc/frr ]   # its saved config: daemons (which FRR daemons run), frr.conf (vtysh "write file" updates it), vtysh.conf
+    kali:
+      image: valmora/kali:2027.03   # attack tools preinstalled; the ONLY place they run
+      labels: { group: network, role: attacker }
+      network-mode: none
+      binds: [ ../evidence-kali:/work ]
+    # ---------- servers (lab/up.sh --servers, from step 13) ----------
+    dc1:
+      image: valmora/dc1:2027.03     # Samba Active Directory-compatible directory
+      labels: { group: servers, role: server }
+      network-mode: none
+    files:
+      image: valmora/files:2027.03   # Samba file shares
+      labels: { group: servers, role: server }
+      network-mode: none
+    web:
+      image: valmora/web:2027.03     # Valmora's made-up internet banking front page
+      labels: { group: servers, role: server }
+      network-mode: none
+    mail:
+      image: valmora/mail:2027.03    # the lab's own mail server, made-up staff only
+      labels: { group: servers, role: server }
+      network-mode: none
+    juice:
+      image: bkimminich/juice-shop:v19.0.0   # OWASP Juice Shop, a deliberately insecure practice app
+      labels: { group: servers, role: server }
+      network-mode: none
+
+  links:
+    # head office
+    - endpoints: ["hq-rtr:eth1", "hq-sw1:eth1"]     # trunk to the core switch
+    - endpoints: ["hq-sw1:eth2", "hq-admin:eth1"]
+    - endpoints: ["hq-sw1:eth3", "hq-staff1:eth1"]
+    - endpoints: ["hq-sw1:eth4", "radius:eth1"]
+    - endpoints: ["hq-sw1:eth10", "dc1:eth1"]
+    - endpoints: ["hq-sw1:eth11", "files:eth1"]
+    - endpoints: ["hq-sw1:eth12", "web:eth1"]
+    - endpoints: ["hq-sw1:eth13", "mail:eth1"]
+    - endpoints: ["hq-sw1:eth14", "juice:eth1"]
+    # WAN: head office to each branch
+    - endpoints: ["hq-rtr:eth2", "br1-rtr:eth1"]
+    - endpoints: ["hq-rtr:eth3", "br2-rtr:eth1"]
+    - endpoints: ["hq-rtr:eth4", "br3-rtr:eth1"]
+    - endpoints: ["br1-rtr:eth2", "br1-staff1:eth1"]
+    - endpoints: ["br2-rtr:eth2", "br2-staff1:eth1"]
+    - endpoints: ["br3-rtr:eth2", "br3-staff1:eth1"]
+    # internet edge and the outside attacker
+    - endpoints: ["hq-rtr:eth5", "edge:eth1"]
+    - endpoints: ["edge:eth2", "kali:eth1"]
+    # spare cable: Kali inside branch 1, for an inside attack (left down until a step brings it up)
+    - endpoints: ["br1-rtr:eth3", "kali:eth2"]

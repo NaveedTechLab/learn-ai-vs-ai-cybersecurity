@@ -1,0 +1,36 @@
+# Secrets: never in git
+lab/secrets/*
+!lab/secrets/README.md
+.dev.vars
+.env
+**/.dev.vars
+**/.env
+hyperdrive.json
+*.pem
+*.key
+.claude/settings.local.json
+.claude/scope-guard.log
+
+# Build output and caches
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+coverage/
+
+# Lab runtime files
+lab/clab-*/
+lab/.valmora.clab.yml.bak
+*.pcap
+*.pcapng
+!**/samples/*.pcap
+# Small evidence captures are committed (steps 1, 3, 4, 6); keep each under a few MB
+!**/evidence/*.pcap
+!**/evidence/*.pcapng
+
+# Big scan output: keep the summary, not the raw dump
+**/raw/
+.DS_Store
+evidence-kali/
+evidence-airt/
+lab/ids-logs/

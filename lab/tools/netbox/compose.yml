@@ -1,0 +1,19 @@
+# NetBox 4.7, the lab's source of truth (steps 2-8). Not part of the sealed lab: it holds the plan, not the devices.
+# Published on 127.0.0.1 only, so your NetBox MCP server and your browser can reach it and nothing else can.
+name: valmora-netbox
+services:
+  netbox:
+    image: netboxcommunity/netbox:v4.7.7
+    env_file: [ ../../secrets/netbox.env ]
+    depends_on: [ netbox-db, netbox-cache ]
+    ports: [ "127.0.0.1:8000:8080" ]
+    volumes: [ netbox-media:/opt/netbox/netbox/media ]
+  netbox-db:
+    image: postgres:17-alpine
+    env_file: [ ../../secrets/netbox.env ]
+    volumes: [ netbox-db:/var/lib/postgresql/data ]
+  netbox-cache:
+    image: valkey/valkey:8.1-alpine
+volumes:
+  netbox-db: {}
+  netbox-media: {}
