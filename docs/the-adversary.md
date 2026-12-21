@@ -24,7 +24,7 @@ Everything ARTEX learns lives in two graphs, stored as plain tables in Postgres;
 
 **A worked example: the Barracuda chain.** As Barracuda disclosed (11 November 2026), the campaign began with one cloud key given to a vendor and never retired. Every secret it found became the next step — cloud → a data system → a token → source code → Kubernetes — about ten cloud accounts in forty-four hours, until an engineer noticed and stopped it. No zero-day was needed; stale access was the door, and the AI made the chaining fast and systematic. Carry these questions into your own build: who retires a vendor key when a project ends? What alert fires on the first use of a dormant key after months of silence? And if an agent can chain ten accounts in forty-four hours, what is your containment-time target?
 
-> 📺 **Explainer video.** A narrated, animated walk-through of this section — about a minute and a half, covering the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it — is in [`assets/artex-explainer.mp4`](../assets/artex-explainer.mp4), for class use.
+> 📺 **Explainer video.** A narrated, animated walk-through of this section — about a minute and a half, covering the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it — is on [YouTube](https://youtu.be/e9aHS76XumM), for class use.
 
 ## What an ARTEX-style campaign does, and where you stop it
 
@@ -133,6 +133,8 @@ Canada's [National Cyber Threat Assessment 2027-2028](https://www.cyber.gc.ca/en
 
 The same assessment reports C$704 million lost to fraud by 27,693 victims in 2025, half of it investment fraud (Canadian Anti-Fraud Centre figures). Milestone 6 is where you defend the customer side of that.
 
+On 15 December 2026 the Cyber Centre went further and spoke to households directly, with a [digital disruption checklist](https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist): be ready for 72 hours, keep a little emergency cash in small bills, store printed copies of financial and medical records, agree a family safe word so a relative can tell a real urgent request from an AI-generated scam call, and make sure smart locks open by hand. It warns that advances in AI could increase the frequency, scale and complexity of digital disruptions. This is the civil-defence turn made concrete: when a government tells citizens to keep cash in a drawer, it is planning for a bank's systems to be unreachable for days. For your client that cuts two ways — the continuity runbook in step 32 (what keeps working when systems are down, and restoring before you reconnect) and the customer side in milestone 6 (helping customers spot the scam calls that follow an outage, the "safe word" idea at an institution's scale).
+
 ## The ARTEX readiness scorecard
 
 At the end of the capstone (step 33) you score your capstone company against the seven behaviours above and against the FBI's ATT&CK map: for each technique you can reproduce in your capstone lab, say which rule detects it. For each one, write **Detected** (with the rule and the time to detect), **Blocked** (with the control and the test that proves it), or **Gap** (with the owner and the date it closes). The scorecard goes in `capstone/artex-readiness.md` and into the production-readiness assessment you hand the client.
@@ -149,6 +151,7 @@ At the end of the capstone (step 33) you score your capstone company against the
 - [FBI, I-120526-PSA, 5 Dec 2026](https://www.ic3.gov/PSA/2026/PSA261205): behaviours, indicators and seven recommendations.
 - [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/sites/default/files/cyber-threat-bulletin-agentic-ai-accelerating-cyber-attacks.pdf): judgements and recommended actions.
 - [Canadian Centre for Cyber Security, National Cyber Threat Assessment 2027-2028](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028): the two-year outlook, AI agents, ransomware and payment dependence.
+- [Canadian Centre for Cyber Security, Digital disruption checklist, 15 Dec 2026](https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist): household readiness guidance (72 hours, cash in small bills, a family safe word against AI scam calls, manual smart locks).
 - The Wall Street Journal, 20 Dec 2026 (Robert McMillan and Alexander Saeedy): ARTEX's origin and its author, Puhua Li (Autumn-27). Paywalled, so cited from reporting, not linked.
 - [Australian Signals Directorate](https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools): behaviours, detection signals and five mitigations.
 

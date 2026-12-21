@@ -22,15 +22,19 @@
 </p>
 
 <p align="center">
-  <video src="https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/raw/main/assets/wakeup-call.mp4" controls width="720"></video>
+  <a href="https://youtu.be/cE_jHTbnsHM">
+    <img src="https://img.youtube.com/vi/cE_jHTbnsHM/maxresdefault.jpg" alt="Watch on YouTube: A wake-up call for the world — the December 2026 AI cyberattack wave" width="720">
+  </a>
   <br>
-  <em>📺 <strong>The wake-up call</strong> — the December 2026 wave in 32 seconds. If the player doesn't load, <a href="assets/wakeup-call.mp4">open the video</a>.</em>
+  <em>📺 <strong>The wake-up call</strong> — the December 2026 wave in 32 seconds (<a href="https://youtu.be/cE_jHTbnsHM">watch on YouTube</a>).</em>
 </p>
 
 <p align="center">
-  <video src="https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/raw/main/assets/artex-explainer.mp4" controls width="720"></video>
+  <a href="https://youtu.be/e9aHS76XumM">
+    <img src="https://img.youtube.com/vi/e9aHS76XumM/maxresdefault.jpg" alt="Watch on YouTube: How ARTEX works — the autonomous AI attack framework explained" width="720">
+  </a>
   <br>
-  <em>📺 <strong>How ARTEX works</strong> — the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it. <a href="assets/artex-explainer.mp4">Open the video</a> · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
+  <em>📺 <strong>How ARTEX works</strong> — the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it (<a href="https://youtu.be/e9aHS76XumM">watch on YouTube</a>) · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
 </p>
 
 > [!CAUTION]
