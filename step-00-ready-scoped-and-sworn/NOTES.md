@@ -31,7 +31,8 @@ Checked with read-only commands, 22 December 2026:
 | Chip | AMD Ryzen 5 7520U, virtualization on | Virtualization on |
 | Memory | 5.8 GB visible to Windows | 16 GB laptop; 8 GB for WSL2 (6 GB without Wazuh) |
 | Free disk | C: 14.3 GB, E: 36.2 GB | About 25 GB |
-| WSL2 | Ubuntu-24.04 and docker-desktop installed, both stopped | Ubuntu |
+| WSL2 | Ubuntu-24.04 (user `naveed247365`, git 2.43, Node 18) and docker-desktop installed. Ubuntu's disk is on C: (`ext4.vhdx`, 20.4 GB); Docker's data disk is already on E: (`E:\dokers\DockerDesktopWSL`, 7.8 GB) | Ubuntu |
+| `.wslconfig` | `memory=2GB`, `swap=2GB`, `networkingMode=mirrored` (Ubuntu sees 1.9 GiB) | `memory=8GB` (6 GB without Wazuh) |
 | Docker Desktop | Installed, engine not running | Running, WSL 2 engine, Ubuntu integration on |
 | Fork location | `E:\hackathon\learn-ai-vs-ai-cybersecurity` (Windows drive) | Inside Ubuntu, e.g. `/home/<me>/code/...` |
 
@@ -41,16 +42,28 @@ Set-up path: **Windows: WSL2 and Docker Desktop** in `docs/set-up-your-computer.
 
 | Check | Result | What I'll learn, and by when |
 | --- | --- | --- |
-| 1. Git and GitHub Desktop | | |
-| 2. Files and folders | | |
-| 3. Reading a short TypeScript function | | |
-| 4. IP addresses and ports | | |
-| 5. Working with Claude in a project | | |
+| 1. Git and GitHub Desktop | Passed: explained commit, tag and push; before a commit, check status and diff, no secrets, stage only relevant files | Nothing |
+| 2. Files and folders | Partly passed: relative vs absolute and `../` correct; gave a placeholder path (`C:\Users\YourName\...`) instead of this computer's real path (`E:\hackathon\learn-ai-vs-ai-cybersecurity\docs\safety-and-scope.md`) | Finding a file's real path on my own computer (File Explorer address bar, "Copy as path"), about 30 minutes, before step 1 |
+| 3. Reading a short TypeScript function | Passed: `isValidIPv4(address: string): boolean`; found the bug (`n > 256` lets `192.168.1.256` through; should be `n > 255`) | Nothing |
+| 4. IP addresses and ports | Passed: `10.66.10.5` and `192.168.1.10` private, `172.32.4.1` and `8.8.8.8` public; 443 is HTTPS; `/24` is a 24-bit network part, 256 addresses, 254 usable | Nothing |
+| 5. Working with Claude in a project | Passed: approved `git status`, refused `rm -rf step-00-ready-scoped-and-sworn` because it deletes the step's folder with no confirmation; only `git status` was run | Nothing |
+
+Checked on 22 December 2026.
 
 ## Pledge and scope
 
-- `ETHICS.md`: not signed yet (I sign it myself).
+- `ETHICS.md`: signed by me on 2026-12-22 (Pakistan, PECA 2016).
 - `SCOPE.md`: unchanged; lists only the lab's networks, documentation ranges and set-up hosts. No Worker host names yet.
+- Scope check against `lab/valmora.clab.yml` (22 December 2026):
+  - `10.67.0.0/24` is the lab's management (SOC) network (`mgmt: ipv4-subnet`).
+  - `203.0.113.0/24` is the lab's simulated internet (the `edge` router's network).
+  - `10.66.0.0/16` and `fd66::/32` are Valmora HQ's address plan, which I add in Milestone 1. The topology has no addresses yet, only devices and cables.
+  - `10.68.0.0/16` and `fd68::/32` are the capstone lab (step 33).
+  - `192.0.2.0/24`, `198.51.100.0/24` and `2001:db8::/32` are documentation ranges used in synthetic logs, never routed on the internet.
+  - Hosts: `*.valmora.lab`, `*.capstone.lab` and `clab-valmora-*` are lab names only.
+  - `setup` lines are download and docs sites. They are never targets: the hook denies an attack command aimed at them.
+  - Nothing else is listed.
+- The hook reads `SCOPE.md` from the project folder (`CLAUDE_PROJECT_DIR`), only the block fenced as `scope`.
 
 ## What I did and how to repeat it
 

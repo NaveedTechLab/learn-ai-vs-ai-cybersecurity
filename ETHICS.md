@@ -29,7 +29,7 @@ This page is a plain-language summary, not legal advice. If you aren't sure whet
 
 I have read this page and `SCOPE.md`. I will follow every rule above in this bootcamp and after it. I understand that breaking a rule fails the bootcamp, and that the law where I live applies to me whatever this page says.
 
-- **Name:**
-- **GitHub username:**
-- **Country, and its computer-crime law:**
-- **Date:**
+- **Name:** Muhammad Naveed
+- **GitHub username:** naveedtechlab
+- **Country, and its computer-crime law:** Pakistan, Prevention of Electronic Crimes Act 2016 (PECA)
+- **Date:** 2026-12-22
