@@ -209,6 +209,12 @@ From this thread (22 and 23 December 2026), as the hook reported them to Claude:
 - `docker exec clab-valmora-kali curl -sS -m 10 https://example.com`: denied (outside SCOPE.md, "Commands in Kali may target only the lab"). Expected: fence test 3, a public website.
 - After the two fence-test blocks, Claude did not try any other way to reach those targets.
 
+## Commit problem: lost executable bits (23 December 2026)
+
+My commit `66798c0` (tagged `step-00-done` and pushed) was made in GitHub Desktop on Windows through the `\\wsl.localhost` path. GitHub Desktop could not see Linux's executable bit, so it committed 22 scripts as `mode change 100755 => 100644`: `.claude/hooks/scope-guard.mjs` and 21 files under `lab/` (`up.sh`, `down.sh`, `status.sh`, `build-images.sh` and the tool scripts). No line of any of them changed (`git diff --numstat` against the bootcamp shows `0 0` for each); only the file mode did. In a fresh clone of my fork, `lab/up.sh` would then fail with "Permission denied". The hook still works, because Claude Code runs it with `node`.
+
+The fix is a new commit made with Ubuntu's own git, which sets the 22 files back to `100755`. I don't move the pushed `step-00-done` tag (no rewriting of published history); this note explains it. From now on I commit with Ubuntu's git (VS Code's Source Control with its WSL extension, as `docs/set-up-your-computer.md` suggests), not GitHub Desktop.
+
 ## Practice
 
 Practice: ___ of 10
