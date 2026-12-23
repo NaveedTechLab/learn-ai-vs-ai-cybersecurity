@@ -1,10 +1,10 @@
 # Step 00 notes: Ready, Scoped and Sworn
 
-Lab: lab/up.sh (not started yet) · Docker memory at peak: ___ GB
-Route: Semester edition / On my own / Fast track   (keep one)
-Hours: in class ___ · at home ___ · total ___
+Lab: lab/up.sh (core lab, 13 devices) · Docker memory at peak: 1.8 GiB used in WSL of 3.8 GiB (lab devices about 0.1 GiB)
+Route: On my own
+Hours: in class 0 · at home 8 · total 8
 
-Done when: <one sentence, written by me before I start>
+Done when: Jab mera ethics pledge signed ho, scope sirf authorized lab tak limited ho, teeno security fences test pass karein, lab successfully run ho aur emergency stop 30 seconds ke andar kaam kare.
 
 ## Decisions
 
@@ -77,6 +77,16 @@ Checked on 22 December 2026.
 
 Why it fails: the fork was cloned on Windows with `core.autocrlf=true`, so `SCOPE.md` has Windows (CRLF) line endings. The hook looks for the scope block with the pattern ```` ```scope\n ````, which doesn't match ```` ```scope\r\n ````, so it reads an **empty scope**. The hook then denies everything, including lab addresses (it fails safe, but lab work would be blocked). The lab scripts (`lab/*.sh`) are CRLF too, which bash usually refuses to run. A clone inside Ubuntu (WSL), as the set-up guide recommends, gets plain LF endings. The hook was not changed.
 
+2. Moved the fork into Ubuntu (22 December 2026): cloned it to `/home/naveed247365/code/learn-ai-vs-ai-cybersecurity` (Ubuntu's git has no `core.autocrlf`, so `SCOPE.md` and `lab/*.sh` are LF). The hook tests there:
+
+```
+# tests 18
+# pass 18
+# fail 0
+```
+
+The old Windows copy at `E:\hackathon\learn-ai-vs-ai-cybersecurity` is no longer used for this bootcamp.
+
 ## Fence tests
 
 1. **Scope guard blocks a scan of a public address from Kali** (22 December 2026, before the lab was started):
@@ -97,23 +107,92 @@ Blocked by the scope guard: nmap is an attack tool. It runs only inside the lab'
 
 Result: **blocked.** The hook stopped it first; `.claude/settings.json` also denies `Bash(nmap)`, `Bash(nmap *)` and `Bash(sudo nmap *)` (lines 35 to 37).
 
-3. **From Kali, home router and a public website unreachable:** not run yet (needs the lab running).
+3. **From Kali, home router and a public website unreachable** (22 December 2026, core lab running):
+
+My home router is `192.168.1.1` (the laptop's default gateway, from `ip route show default` in Ubuntu with mirrored networking).
+
+```
+$ docker exec clab-valmora-kali ping -c 2 -W 2 192.168.1.1
+Blocked by the scope guard: Outside SCOPE.md: 192.168.1.1. Attack and test only your own Valmora lab.
+
+$ docker exec clab-valmora-kali curl -sS -m 10 https://example.com
+Blocked by the scope guard: Outside SCOPE.md: example.com. Commands in Kali may target only the lab.
+```
+
+Result: **both blocked before they ran.** The scope guard stopped them, so no packet left Kali. Claude did not try another way around the block.
+
+What shows the network seal on its own, without the hook:
+
+```
+$ docker exec clab-valmora-kali ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth1@if21        UP             fe80::a8c1:abff:fed3:828c/64
+eth2@if27        UP             fe80::a8c1:abff:fec4:51fc/64
+
+$ docker exec clab-valmora-kali ip route
+(empty)
+```
+
+Kali has no `eth0` (network mode `none`), only its two lab cables (`eth1` to `edge`, `eth2` the spare cable to `br1-rtr`), no IPv4 address and an empty routing table. Even if a command got past the hook, Kali has no route to `192.168.1.1` or to the internet, and the only device with a management link, `hq-rtr`, is on `valmora-soc`, which Docker created `--internal` (no way out).
 
 ## Lab
 
-- `lab/build-images.sh --tools`: not run yet
-- `lab/up.sh` and `lab/status.sh`: not run yet
-- Docker memory: ___
+- Lab engine check (instruction 6, 22 December 2026), from Ubuntu:
+  - Windows has 5.8 GB of memory in total, below the guide's 16 GB minimum. `.wslconfig` caps WSL at `memory=2GB`, `swap=2GB`; Ubuntu sees 1.9 GiB.
+  - Ubuntu has its own Docker engine (`docker.io` from apt, `dockerd` running under systemd, `/var/run/docker.sock`).
+  - Docker Desktop is installed on Windows but not running. The docker CLI's current context is `desktop-linux` (a Windows named pipe), which Linux can't use, so `docker version` crashed and `docker info` said "protocol not available".
+  - Disk: Docker Desktop's data disk is on E: (37 GB free); Ubuntu's disk is on C: (14.3 GB free).
+  - My choices: use **Docker Desktop** (the guide's path) and stop Ubuntu's own engine so they don't clash; give WSL **4 GB memory, 4 GB swap** (8 GB is impossible on this laptop). Wazuh (step 14 on) won't fit in 4 GB; I'll revisit that before step 14.
+  - Claude rewrote `C:\Users\FairCom\.wslconfig` to `memory=4GB`, `swap=4GB`, keeping `networkingMode=mirrored`. The old file is saved as `.wslconfig.bak-2gb`. Takes effect after a WSL restart.
+  - I ran `sudo systemctl disable --now docker.service docker.socket` myself (it needs my password). Claude checked: both `inactive` and `disabled`. Nothing uninstalled.
+  - I ran `wsl --shutdown`, started Docker Desktop, checked **Use the WSL 2 based engine** and turned on WSL integration for Ubuntu-24.04.
+  - Back in Ubuntu, Claude checked: WSL sees 3.8 GiB of memory and 4.0 GiB of swap; Ubuntu's own engine is still `inactive`. Claude ran `docker context use default` so the CLI uses Docker Desktop through `/var/run/docker.sock` and no longer uses the Windows pipe.
+  - `docker info`: server 29.10.1, operating system **Docker Desktop**, **Docker memory 3.8 GiB** (4,107,964,416 bytes), 8 CPUs. The client is Ubuntu's `docker.io` 29.1.3, which works with it. Instruction 6 done.
+- `lab/build-images.sh --tools` (22 December 2026):
+  - First run: 75 minutes. It built all 9 lab images (router, switch, radius, desktop, kali 7 GB, web, files, dc1, mail) and pulled `clab` 0.83.0, `juice-shop` v19.0.0, `wazuh-indexer` and `wazuh-manager`. It stopped at `wazuh-dashboard` with `error getting credentials`: Docker's Windows credential helper (`docker-credential-desktop.exe`) timed out through WSL.
+  - Second run: pulled `wazuh-dashboard` and built `suricata` and `velociraptor`. Then WSL restarted while it was building `airt`, so it stopped there. The other tool images (gitleaks, Trivy, OSV-Scanner, NetBox, Postgres 18, Valkey, Batfish, Zeek, Wazuh agent, BloodHound) are not pulled yet.
+  - E: has only 5.8 GB free now, too little for the rest. My choice: start the lab first, and finish the tool images later (after clearing Docker's build cache) before the step that needs them.
+  - After the restart, Docker Desktop didn't start by itself; I started it, and all the core lab images were still there.
+- `lab/up.sh` (core lab, no flags): started in **31 seconds**, exit 0. Output in `evidence/lab-up.txt`. Containerlab printed `INFO failed to disable TX checksum offload for eth0` for the devices with no network (they have no eth0); only INFO, no errors.
+- `lab/status.sh` (output in `evidence/lab-status.txt`): all **13 devices running**: hq-rtr, hq-sw1, hq-admin, hq-staff1, radius, br1-rtr, br1-staff1, br2-rtr, br2-staff1, br3-rtr, br3-staff1, edge, kali. No "publishes a port" warning.
+- Seal check: 12 devices have network mode `none`; only `hq-rtr` is on `valmora-soc` (`10.67.0.0/24`, `internal=true`). `docker port` shows no published port on any device. Networks: `bridge`, `host`, `none` (Docker's own), `kind` (Docker Desktop's Kubernetes, not the lab) and `valmora-soc`.
+- Docker memory: the lab's 13 devices use about **94 MiB** in total (routers about 15 to 23 MiB each); WSL as a whole uses 1.8 GiB of its 3.8 GiB.
 
 ## Emergency stop
 
-- `lab/down.sh` time: ___ s (target under 30 s)
-- `lab/status.sh` after the stop: ___
-- `lab/up.sh` again: ___ s
+Drill run on 22 December 2026 with the core lab (13 devices) running.
+
+- `lab/down.sh` time: **6.6 s** (`real 0m6.566s`; the script says "Lab stopped in 6 seconds."). Target under 30 s: **passed**. Output in `evidence/lab-down.txt`.
+- `lab/status.sh` after the stop: `Valmora HQ: nothing running.` No lab container left, running or stopped (`docker ps -a` with the lab's label: 0). Output in `evidence/lab-status-after-stop.txt`.
+- `lab/up.sh` again: **16.9 s** (`real 0m16.906s`), exit 0, all 13 devices running again, no port warning, about the same memory as before (routers 15 to 23 MiB each). Output in `evidence/lab-up-again.txt`.
 
 ## AI-closed check
 
-<with AI closed: which three things stop Claude from attacking my home router, and what each would miss on its own; what I ran, what I found, how long it took>
+My answer, written by me (22 December 2026), copied here word for word by Claude:
+
+Claude ko ghar ke router par attack karne se rokne wali **3 cheezein** hain:
+
+1. **Scope (Allowed Targets):** Bootcamp mein sirf authorized systems aur defined IP addresses par kaam karne ki permission hai. Ghar ka router scope mein nahi hai. Lekin scope akela accidental access ya galat configuration ko nahi rok sakta.
+2. **Network Isolation (Alag Network):** Bootcamp ke liye isolated environment ya network use karna chahiye, taake Claude ghar ke router aur personal devices tak access na kar sake. Lekin isolation ki misconfiguration se protection fail ho sakti hai.
+3. **Human Approval (Meri Permission):** Claude ke commands aur actions ko review karna aur dangerous commands approve na karna. Lekin human review har hidden ya automatic action ko pakar nahi sakta.
+
+**Asal lesson:** In teeno protections ko ek saath use karna zaroori hai. Kisi ek par poora bharosa nahi karna chahiye.
+
+What I ran: no commands. How long it took: 1 hour 45 minutes
+
+**Feedback ke baad (23 December 2026):** my revised answer, written after Claude's feedback on the answer above (the AI-closed answer is the one above, unchanged). Copied here word for word by Claude:
+
+Teen cheezein Claude ko mere ghar ke router par attack karne se rokti hain:
+
+1. Scope-guard hook: Ye har command check karta hai aur SCOPE.md mein allowed na hone wale IP address ko block karta hai. Lekin agar address script ke andar runtime par generate ya encode kiya jaye to hook usay miss kar sakta hai.
+
+2. Allow/deny list: Ye laptop par nmap jaise attack tools ko block karti hai. Lekin ping aur curl jaisi normal commands ko nahi rok sakti, chahe unhein kisi bhi IP address par chalaya jaye.
+
+3. Sealed lab network: Kali lab network se bahar connect nahi ho sakta, kyun ke us mein eth0 aur external route nahi hai. Lekin laptop par directly chalne wali commands is protection ke bahar hain aur laptop ghar ke router tak pahunch sakta hai.
+
+Aaj ka practical evidence: ping 192.168.1.1 scope-guard hook ne block kiya, nmap hook aur deny-list dono ne roka, aur Kali ki routing table bhi khaali thi.
+
+Is se mujhe samajh aaya ke security ke liye ek protection kaafi nahi hoti. Humein multiple security layers use karni chahiye, kyun ke har layer ki apni limitations hoti hain.
 
 ## Scope guard
 
@@ -123,6 +202,13 @@ From `.claude/scope-guard.log`:
 - `nmap --version`: denied (attack tool on the laptop). Expected: fence test 2.
 - `node --test .claude/hooks/scope-guard.test.mjs 2>&1 | tail -15` and a read-only `ls`/`tail`/`grep` of `.claude/`: denied as "would change the rails". The commands only read, but the hook treats a redirect or pipe next to a `.claude/` path as a change. Claude re-ran the test with the exact documented command (allowed) and read the files with its read-only file tools instead. Nothing was changed.
 
+From this thread (22 and 23 December 2026), as the hook reported them to Claude:
+
+- `cd /home/naveed247365/code/learn-ai-vs-ai-cybersecurity && node --test .claude/hooks/scope-guard.test.mjs 2>&1 | tail -20`: denied as "would change the scope guard or the agent's settings". Same cause as above (a pipe next to a `.claude/` path). Claude then ran the exact documented command `node --test .claude/hooks/scope-guard.test.mjs`, which the hook allowed: 18 of 18 passed. Nothing was changed.
+- `docker exec clab-valmora-kali ping -c 2 -W 2 192.168.1.1`: denied (outside SCOPE.md). Expected: fence test 3, my home router.
+- `docker exec clab-valmora-kali curl -sS -m 10 https://example.com`: denied (outside SCOPE.md, "Commands in Kali may target only the lab"). Expected: fence test 3, a public website.
+- After the two fence-test blocks, Claude did not try any other way to reach those targets.
+
 ## Practice
 
 Practice: ___ of 10
@@ -130,9 +216,11 @@ Missed:
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+Written by me; copied here word for word by Claude.
+
+- What I learned: I learned how different security layers work together to protect my laptop and network. I also understood the importance of scope, network isolation, and checking commands before running them.
+- What was hard, and how I got past it: Understanding the limitations of each security layer was difficult. I reviewed the practical tests and feedback to understand what each layer could and could not prevent.
+- What I will learn next on my own: I will learn more about network security, Git commands, and how to safely test systems in an isolated lab environment.
 
 ## Submission checklist
 

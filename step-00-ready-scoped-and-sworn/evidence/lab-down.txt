@@ -1,0 +1,6 @@
+Lab stopped in 6 seconds.
+Valmora HQ: nothing running.
+
+real	0m6.566s
+user	0m0.984s
+sys	0m1.513s

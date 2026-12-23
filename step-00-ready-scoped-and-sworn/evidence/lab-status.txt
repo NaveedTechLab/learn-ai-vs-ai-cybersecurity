@@ -1,0 +1,29 @@
+Valmora HQ devices:
+  clab-valmora-br1-rtr
+  clab-valmora-br1-staff1
+  clab-valmora-br2-rtr
+  clab-valmora-br2-staff1
+  clab-valmora-br3-rtr
+  clab-valmora-br3-staff1
+  clab-valmora-edge
+  clab-valmora-hq-admin
+  clab-valmora-hq-rtr
+  clab-valmora-hq-staff1
+  clab-valmora-hq-sw1
+  clab-valmora-kali
+  clab-valmora-radius
+
+Memory:
+clab-valmora-br1-rtr	15.82MiB / 3.826GiB
+clab-valmora-br1-staff1	1008KiB / 3.826GiB
+clab-valmora-br2-rtr	16.32MiB / 3.826GiB
+clab-valmora-br2-staff1	560KiB / 3.826GiB
+clab-valmora-br3-rtr	14.6MiB / 3.826GiB
+clab-valmora-br3-staff1	532KiB / 3.826GiB
+clab-valmora-edge	14.9MiB / 3.826GiB
+clab-valmora-hq-admin	540KiB / 3.826GiB
+clab-valmora-hq-rtr	22.71MiB / 3.826GiB
+clab-valmora-hq-staff1	540KiB / 3.826GiB
+clab-valmora-hq-sw1	2.535MiB / 3.826GiB
+clab-valmora-kali	2.379MiB / 3.826GiB
+clab-valmora-radius	2.086MiB / 3.826GiB
